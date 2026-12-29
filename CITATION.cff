@@ -5,7 +5,7 @@ type: article
 authors:
   - family-names: "Li"
     given-names: "Zhipeng"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
 repository-code: "https://github.com/Vivianriven/planar-girth7-L21-labeling"
 keywords:

@@ -1,7 +1,7 @@
 # L(2,1)-Labeling of Subcubic Planar Graphs with Girth at Least 7
 
 **Author:** Zhipeng Li  
-**Version:** v1.0.0 (December 2026)
+**Version:** v1.0.1 (December 2026)
 
 This repository hosts the manuscript and supplementary deterministic verification scripts for a self-contained proof that every finite simple planar graph with maximum degree at most 3 and girth at least 7 admits an $L(2,1)$-labeling into the linear palette $P = \{0, 1, \dots, 9\}$.
 
@@ -22,7 +22,7 @@ This repository hosts the manuscript and supplementary deterministic verificatio
 - The theorem applies **strictly** to finite simple planar graphs with $\Delta(G) \le 3$ and $g(G) \ge 7$. It does **not** cover girth $\le 6$, general subcubic planar graphs, or the general Griggs–Yeh conjecture.
 - No claim of priority or novelty in the literature is made.
 - Sections 2–6 form a complete, self-contained analytical proof that stands independently of computer search. The Python scripts in `scripts/` serve solely as independent cross-checks of the finite local list lemmas over $\{0, \dots, 9\}$.
-- Machine-checked formalization in Lean 4 is not included in v1.0.0 and is left for future work.
+- Machine-checked formalization in Lean 4 is not included in v1.0.1 and is left for future work.
 
 ## Repository Layout
 
