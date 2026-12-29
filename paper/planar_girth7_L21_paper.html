@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L(2,1)-Labeling of Subcubic Planar Graphs with Girth at Least 7</title>
+<meta name="author" content="Zhipeng Li">
+<meta name="subject" content="Distance-two labeling of finite simple subcubic planar graphs of girth at least 7 into {0,...,9}">
+<meta name="keywords" content="L(2,1)-labeling, subcubic planar graphs, girth 7, discharging, list extension, fixed-key uniqueness">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    throwOnError: false,
+    strict: false
+  });"></script>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 23mm 22mm 23mm;
+    @top-center {
+      content: "L(2,1)-LABELING OF SUBCUBIC PLANAR GRAPHS WITH GIRTH AT LEAST 7";
+      font-family: 'KaTeX_Main', 'Times New Roman', Times, serif;
+      font-size: 7.4pt;
+      letter-spacing: 0.045em;
+      color: #444;
+      border-bottom: 0.4pt solid #aaa;
+      padding-bottom: 3pt;
+      margin-bottom: 7pt;
+      vertical-align: bottom;
+      width: 100%;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'KaTeX_Main', 'Times New Roman', Times, serif;
+      font-size: 9pt;
+      color: #222;
+      vertical-align: top;
+      padding-top: 5pt;
+    }
+  }
+  @page :first {
+    margin-top: 23mm;
+    @top-center {
+      content: none;
+      border: none;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #111;
+    font-family: 'KaTeX_Main', 'Times New Roman', Times, serif;
+    font-size: 9.7pt;
+    line-height: 1.40;
+    text-align: justify;
+    hyphens: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .katex {
+    font-size: 1.0em;
+  }
+  .katex-display {
+    margin: 0.54em 0;
+    overflow: visible;
+  }
+
+  /* Title block */
+  .title-block {
+    text-align: center;
+    margin-top: 2mm;
+    margin-bottom: 6mm;
+  }
+  .paper-title {
+    font-size: 16.4pt;
+    font-weight: 700;
+    line-height: 1.28;
+    margin: 0 0 3.5mm 0;
+    letter-spacing: -0.01em;
+    color: #111;
+  }
+  .paper-author {
+    font-size: 11.2pt;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    margin: 0 0 1.4mm 0;
+    color: #111;
+  }
+  .paper-date {
+    font-size: 9.2pt;
+    font-style: italic;
+    color: #444;
+    margin: 0 0 4.5mm 0;
+  }
+  .title-rule {
+    border: none;
+    border-top: 0.6pt solid #888;
+    margin: 0 auto 5.5mm auto;
+    width: 100%;
+  }
+
+  /* Abstract */
+  .abstract-box {
+    margin: 0 8mm 6.5mm 8mm;
+    font-size: 8.95pt;
+    line-height: 1.44;
+    text-align: justify;
+  }
+  .abstract-heading {
+    text-align: center;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin: 0 0 2.5mm 0;
+  }
+  .abstract-box p {
+    margin: 0 0 2.2mm 0;
+    text-indent: 0;
+  }
+  .abstract-meta {
+    margin-top: 2.2mm;
+    font-size: 8.75pt;
+    line-height: 1.42;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 11.4pt;
+    font-weight: 700;
+    margin: 6.2mm 0 2.6mm 0;
+    line-height: 1.3;
+    text-align: left;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.15pt;
+    font-weight: 700;
+    margin: 4.4mm 0 2.0mm 0;
+    line-height: 1.3;
+    text-align: left;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 2.3mm 0;
+    orphans: 2;
+    widows: 2;
+  }
+  p.indent {
+    text-indent: 1.4em;
+  }
+  p.tight {
+    margin-bottom: 1.5mm;
+  }
+
+  ul, ol {
+    margin: 1.6mm 0 2.5mm 0;
+    padding-left: 5.5mm;
+  }
+  li {
+    margin-bottom: 1.4mm;
+  }
+  li > ul {
+    margin-top: 1.1mm;
+    margin-bottom: 1.1mm;
+  }
+
+  /* Theorem-like environments */
+  .env {
+    margin: 3.4mm 0 3.0mm 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .env-head {
+    font-style: normal;
+    font-weight: 700;
+  }
+  .env-body {
+    font-style: italic;
+  }
+  .env-body .roman,
+  .env-body code {
+    font-style: normal;
+  }
+  .env ol {
+    margin: 1.4mm 0 0.8mm 0;
+    padding-left: 5.5mm;
+  }
+  .env li {
+    margin-bottom: 1.0mm;
+  }
+
+  .remark {
+    margin: 2.8mm 0 2.8mm 0;
+  }
+  .remark-head {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .remark-head strong {
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  .proof {
+    margin: 2.2mm 0 3.6mm 0;
+  }
+  .proof-head {
+    font-style: italic;
+  }
+  .proof p:last-child {
+    margin-bottom: 0;
+  }
+  .qed {
+    float: right;
+    font-style: normal;
+    font-size: 9.5pt;
+    line-height: 1.3;
+    margin-left: 4pt;
+  }
+  .clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  /* Numbered display equations */
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2.6mm 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .eq-math {
+    flex: 1;
+    text-align: center;
+    padding-left: 10mm;
+  }
+  .eq-math .katex-display {
+    margin: 0;
+  }
+  .eq-num {
+    width: 10mm;
+    text-align: right;
+    font-size: 9.5pt;
+    color: #111;
+    flex-shrink: 0;
+  }
+
+  /* Tables (booktabs style) */
+  .table-wrap {
+    margin: 3.6mm 0 4.0mm 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .table-caption {
+    font-size: 8.65pt;
+    line-height: 1.36;
+    text-align: center;
+    margin: 0 4mm 1.8mm 4mm;
+    color: #111;
+  }
+  table.booktabs {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1.05pt solid #111;
+    border-bottom: 1.05pt solid #111;
+    font-size: 8.55pt;
+    line-height: 1.38;
+  }
+  table.booktabs.compact {
+    width: 82%;
+    margin: 0 auto;
+  }
+  table.booktabs thead tr {
+    border-bottom: 0.6pt solid #111;
+  }
+  table.booktabs th {
+    font-weight: 700;
+    padding: 4.5pt 6pt;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.booktabs td {
+    padding: 4.2pt 6pt;
+    text-align: center;
+    vertical-align: top;
+  }
+  table.booktabs tbody tr.row-sep {
+    border-top: 0.35pt solid #ccc;
+  }
+  table.booktabs td.left,
+  table.booktabs th.left {
+    text-align: left;
+  }
+  table.booktabs td.right,
+  table.booktabs th.right {
+    text-align: right;
+  }
+  table.booktabs td.mid {
+    vertical-align: middle;
+  }
+  table.booktabs td.nowrap,
+  table.booktabs th.nowrap {
+    white-space: nowrap;
+  }
+  .nw {
+    white-space: nowrap;
+  }
+
+  /* Figures */
+  .figure-wrap {
+    margin: 4.0mm 0 4.2mm 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .figure-wrap svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  .figure-caption {
+    font-size: 8.5pt;
+    line-height: 1.38;
+    text-align: justify;
+    margin: 2.0mm 3mm 0 3mm;
+    color: #111;
+  }
+
+  code.mono {
+    font-family: 'KaTeX_Typewriter', 'Consolas', 'Courier New', monospace;
+    font-size: 8.65pt;
+  }
+
+  /* References */
+  .ref-list {
+    margin-top: 1.4mm;
+    font-size: 8.4pt;
+    line-height: 1.32;
+  }
+  .ref-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.9mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .ref-num {
+    width: 8mm;
+    flex-shrink: 0;
+    text-align: left;
+    color: #111;
+  }
+  .ref-body {
+    flex: 1;
+    text-align: justify;
+  }
+  .ref-journal {
+    font-style: normal;
+  }
+  .ref-title {
+    font-style: italic;
+  }
+  .ref-vol {
+    font-weight: 700;
+  }
+
+  /* AI Declaration subtle block */
+  .declaration-box {
+    margin-top: 1.5mm;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <h1 class="paper-title">$L(2,1)$-Labeling of Subcubic Planar Graphs<br>with Girth at Least $7$</h1>
+  <p class="paper-author">Zhipeng Li</p>
+  <p class="paper-date">December 2026</p>
+  <hr class="title-rule">
+</div>
+
+<div class="abstract-box">
+  <div class="abstract-heading">Abstract</div>
+  <p>An $L(2,1)$-labeling of a finite simple graph $G$ with span $k$ is a mapping $f: V(G) \to \{0, 1, \dots, k\}$ such that $|f(u) - f(v)| \ge 2$ whenever $u$ and $v$ are adjacent, and $f(u) \neq f(v)$ whenever $\mathrm{dist}_G(u, v) = 2$. We present a self-contained proof that every finite simple planar graph $G$ with maximum degree $\Delta(G) \le 3$ and girth $g(G) \ge 7$ (with the convention $g(G) = +\infty$ if $G$ is acyclic) admits an $L(2,1)$-labeling into the linear palette $P = \{0, 1, \dots, 9\}$, i.e., $\lambda_{2,1}(G) \le 9$.</p>
+  <p>The proof proceeds by taking a minimum-order counterexample, establishing local structural reductions (connectedness, $\delta(G) \ge 2$, no adjacent degree-$2$ vertices, and no $2\text{--}3\text{--}2$ path), and applying discharging on facial closed walks via a rotation system. Every face of length at least $8$ and every $7$-face containing at most one degree-$2$ vertex finishes with non-negative charge, leaving a simple $7$-cycle $z\text{--}a\text{--}b\text{--}w\text{--}c\text{--}d\text{--}e\text{--}z$ with $\deg_G(z) = \deg_G(w) = 2$ and all remaining vertices of degree $3$. Using exact external available lists of sizes at least $(8, 4, 4, 8, 4, 3, 4)$, we prove analytically that: (i) the long path $e\text{--}d\text{--}c$ produces at least two distinct legal ordered endpoint pairs; (ii) the short-path blocking patterns for $a\text{--}b$ classify completely into exactly $38$ configurations ($14$ of size $p = 2$ and $24$ of size $p = 3$), generated by two templates under left–right swap and palette reflection; and (iii) every failing witness projects to the same fixed key $(A, B)$, which uniquely recovers the bad endpoint pair $(e, c)$ via the connected components of the induced path subgraph $P_{10}[A \cup B]$. Hence at least one long-path pair extends to the entire $7$-cycle, a contradiction.</p>
+  <p><strong>Scope and verification note.</strong> The theorem applies strictly to finite simple planar graphs with $\Delta(G) \le 3$ and $g(G) \ge 7$; it does not cover girth $\le 6$, general subcubic planar graphs, or the general Griggs–Yeh conjecture, and no claim of priority in the literature is made. The accompanying deterministic enumeration scripts serve solely as independent cross-checks of the finite local list lemmas and do not replace the mathematical proof. Formalization in an interactive proof assistant is left for future work.</p>
+  <div class="abstract-meta">
+    <strong>Keywords:</strong> $L(2,1)$-labeling; subcubic planar graphs; girth; discharging method; list extension; fixed-key uniqueness.<br>
+    <strong>2020 Mathematics Subject Classification:</strong> 05C78, 05C15, 05C10.
+  </div>
+</div>
+
+<h2>1. Introduction</h2>
+
+<h3>1.1. Definitions and linear palette convention</h3>
+<p>Let $G = (V(G), E(G))$ be a finite simple undirected graph. We denote by $\mathrm{dist}_G(u, v)$ the shortest-path distance between vertices $u, v \in V(G)$, by $\Delta(G)$ and $\delta(G)$ the maximum and minimum degrees of $G$, and by $g(G)$ its girth (the length of a shortest cycle, with the convention $g(G) = +\infty$ if $G$ is acyclic). For a non-negative integer $k$, an <strong>$L(2,1)$-labeling</strong> (or <em>distance-two labeling</em>) of $G$ of <em>span</em> $k$ is a function $f: V(G) \to \{0, 1, \dots, k\}$ satisfying:</p>
+<ol>
+  <li>if $uv \in E(G)$ (i.e., $\mathrm{dist}_G(u, v) = 1$), then $|f(u) - f(v)| \ge 2$;</li>
+  <li>if $\mathrm{dist}_G(u, v) = 2$, then $f(u) \neq f(v)$.</li>
+</ol>
+<p>The <strong>$L(2,1)$-labeling number</strong> (or <em>minimum span</em>) $\lambda_{2,1}(G)$, written briefly as $\lambda(G)$, is the least non-negative integer $k$ for which $G$ admits an $L(2,1)$-labeling of span $k$. Throughout this paper the palette $P = \{0, 1, \dots, 9\}$ is <strong>linear</strong>: its adjacency structure is the path graph $P_{10}$, <em>not</em> the cyclic group $\mathbb{Z}_{10}$. In particular, the extreme labels $0$ and $9$ satisfy $|0 - 9| = 9 \ge 2$, and span $9$ uses exactly $10$ integer labels.</p>
+
+<h3>1.2. Background and related work</h3>
+<p>Motivated by channel assignment problems in radio networks, Griggs and Yeh [1] introduced $L(2,1)$-labelings in 1992. They proved the general upper bound $\lambda(G) \le \Delta^2 + 2\Delta$, showed that every nontrivial tree $T$ ($\Delta \ge 1$) satisfies $\lambda(T) \in \{\Delta + 1, \Delta + 2\}$, and posed the <em>Griggs–Yeh conjecture</em>: every simple graph with maximum degree $\Delta \ge 2$ satisfies $\lambda(G) \le \Delta^2$. For subcubic graphs ($\Delta = 3$), the conjectured target bound is $\lambda(G) \le 9$.</p>
+<p class="indent">Subsequent research has developed along several distinct lines (see the survey by Calamoneri [11]):</p>
+<ul>
+  <li><strong>General graphs.</strong> Chang and Kuo [2] lowered the general bound to $\lambda(G) \le \Delta^2 + \Delta$ ($12$ for $\Delta = 3$), and Král' and Škrekovski [3] improved it to $\Delta^2 + \Delta - 1$ ($11$ for $\Delta = 3$). Gonçalves [8] proved that for any $p \ge 2$, every graph admits an $L(p, 1)$-labeling of span at most $\Delta^2 + (p - 1)\Delta - 2$; taking $p = 2$ yields $\lambda(G) \le \Delta^2 + \Delta - 2$, which equals $10$ for $\Delta = 3$ and remains one above the conjectured $9$. Havet, Reed, and Sereni [12] resolved the Griggs–Yeh conjecture asymptotically for all sufficiently large maximum degrees $\Delta \ge \Delta_0$, leaving small values such as $\Delta = 3$ open in general.</li>
+  <li><strong>Subcubic subclasses.</strong> Kang [9] proved that every Hamiltonian graph (not necessarily planar) with maximum degree $3$ satisfies $\lambda(G) \le 9$.</li>
+  <li><strong>Planar graphs.</strong> van den Heuvel and McGuinness [6] established linear upper bounds on distance-two colorings of planar graphs (including $\chi(G^2) \le 2\Delta + 25$), and Molloy and Salavatipour [7] strengthened these linear bounds to verify the Griggs–Yeh conjecture for planar graphs with sufficiently large $\Delta$. Bella, Král', Mohar, and Quittnerová [5] worked in a more general list-labeling framework and verified the Griggs–Yeh conjecture for <em>all planar graphs with $\Delta \neq 3$</em>, leaving $\Delta = 3$ outside the scope of their theorem.</li>
+  <li><strong>Planar graphs with girth and sparsity constraints.</strong> Wang and Lih [4] investigated $L(p, q)$-labelings of planar graphs subject to girth lower bounds, proving that
+  $$\lambda(G; p, q) \le \begin{cases}
+    (2q - 1)\Delta(G) + 4p + 4q - 4 & \text{if } g(G) \ge 7, \\
+    (2q - 1)\Delta(G) + 6p + 12q - 9 & \text{if } g(G) \ge 6, \\
+    (2q - 1)\Delta(G) + 6p + 24q - 15 & \text{if } g(G) \ge 5.
+  \end{cases}$$
+  Specializing the girth $g(G) \ge 7$ bound to $(p, q) = (2, 1)$ yields $\lambda_{2,1}(G) \le \Delta(G) + 8$, which for $\Delta = 3$ gives only $11$ (larger than both $9$ and Gonçalves's general bound $10$). Charpentier, Montassier, and Raspaud [13] further studied $L(p, q)$-labelings of sparse graphs in terms of maximum average degree $\mathrm{mad}(G)$; by Euler's formula, every planar graph with girth at least $7$ satisfies $\mathrm{mad}(G) < 14/5$.</li>
+  <li><strong>Distinction from square coloring $\chi(G^2)$.</strong> A proper coloring of the square $G^2$ corresponds to an $L(1, 1)$-labeling rather than an $L(2, 1)$-labeling. For subcubic planar graphs, Wegner's conjecture $\chi(G^2) \le 7$ was proved independently by Hartke, Jahanbekam, and Thomas [14] and by Thomassen [15]. In the list setting, Cranston and Kim [10] proved that $\chi_\ell(G^2) \le 7$ for subcubic planar graphs with girth at least $7$, and $\chi_\ell(G^2) \le 6$ when the girth is at least $9$. However, mapping a $k$-coloring of $G^2$ into even labels $\{0, 2, \dots, 2k - 2\}$ trivially gives only $\lambda_{2,1}(G) \le 2(k - 1)$. Consequently, neither $\chi(G^2) \le 7$ (yielding span $12$) nor $\chi(G^2) \le 6$ (yielding span $10$) directly implies $\lambda_{2,1}(G) \le 9$.</li>
+</ul>
+
+<h3>1.3. Main result and scope</h3>
+<p>We make no claim of priority or novelty in the literature. Our purpose is to present a complete, rigorous, and self-contained analytical proof of the following theorem.</p>
+
+<div class="env">
+  <span class="env-head">Theorem 1.1.</span>
+  <span class="env-body">Let $G$ be a finite simple planar graph such that $\Delta(G) \le 3$ and $g(G) \ge 7$ (with the convention $g(G) = +\infty$ if $G$ is acyclic). Then there exists an $L(2,1)$-labeling $f: V(G) \to \{0, 1, \dots, 9\}$; equivalently, $\lambda_{2,1}(G) \le 9$.</span>
+</div>
+
+<p class="remark"><span class="remark-head"><em>Remark on scope.</em></span> The proof uses the hypothesis $g(G) \ge 7$ essentially in two places: the facial initial charge $|\partial f| - 6$ in Section 4, and the local separation properties of a $7$-face (no chords, no shared external neighbors, and no adjacent external neighbors) in Section 5. The argument does not extend to planar graphs of girth at most $6$, to general subcubic planar graphs, or to the general Griggs–Yeh conjecture.</p>
+
+<h2>2. Notation, Minimal Counterexample, and External Lists</h2>
+
+<p>Write $P = \{0, 1, \dots, 9\}$. For any label $t \in P$, define its closed neighborhood in the linear palette by
+$$N_P[t] = P \cap \{t - 1, t, t + 1\},$$
+and for any subset $S \subseteq P$, write $N_P[S] = \bigcup_{s \in S} N_P[s]$. When analyzing translated local patterns in Section 5, we also use the closed neighborhood on the integer line, $N_{\mathbb{Z}}[t] = \{t - 1, t, t + 1\}$. Let $P_{10}$ denote the path graph with vertex set $P$ in which two labels are adjacent precisely when their difference is $1$.</p>
+
+<p class="indent">For any function $f: V(G) \to P$, the adjacency constraint $|f(u) - f(v)| \ge 2$ automatically implies $f(u) \neq f(v)$. Moreover, whenever $g(G) \ge 7$, the graph $G$ is triangle-free, so $\mathrm{dist}_G(u, v) = 2$ holds if and only if $u \neq v$ and $u, v$ share a common neighbor in $G$.</p>
+
+<p class="indent">Suppose for contradiction that Theorem 1.1 fails, and let $G$ be a counterexample minimizing the number of vertices $|V(G)|$. Call $G$ a <em>minimal counterexample</em>. Deleting any proper vertex subset $S \subsetneq V(G)$ yields an induced subgraph $H = G - S$ that preserves all hypotheses of Theorem 1.1: $H$ is finite, simple, and planar; $\Delta(H) \le \Delta(G) \le 3$; and $g(H) \ge g(G) \ge 7$ (since every cycle of $H$ is a cycle of $G$, and if $H$ is a forest then $g(H) = +\infty$). Because $|V(H)| &lt; |V(G)|$, the minimality of $G$ guarantees an $L(2,1)$-labeling $\varphi: V(H) \to P$.</p>
+
+<div class="env">
+  <span class="env-head">Lemma 2.1 (External constraint preservation and exact available lists).</span>
+  <span class="env-body">Let $S \subsetneq V(G)$, set $H = G - S$, and let $\varphi: V(H) \to P$ be an $L(2,1)$-labeling of $H$. For each $x \in S$, define the exact external available list</span>
+  <div class="eq-row">
+    <div class="eq-math">$$L(x) = P \setminus \left( \bigcup_{\substack{y \in V(H) \\ xy \in E(G)}} N_P[\varphi(y)] \;\cup\; \left\{\varphi(y) : y \in V(H),\ \mathrm{dist}_G(x, y) = 2\right\} \right),$$</div>
+    <div class="eq-num">(1)</div>
+  </div>
+  <span class="env-body">where all distances are measured in the <strong>original graph $G$</strong> and forbidden colors are deduplicated as sets (so repeated colors among external vertices are removed only once). If every vertex $s \in S$ has <strong>at most one neighbor in $V(H)$</strong>, then:</span>
+  <ol class="env-body">
+    <li>For all distinct $x, y \in V(H)$, $xy \in E(G) \Longleftrightarrow xy \in E(H)$ and $\mathrm{dist}_G(x, y) = 2 \Longleftrightarrow \mathrm{dist}_H(x, y) = 2$. In particular, $\varphi$ satisfies all adjacency and distance-two constraints of $G$ within $V(H)$.</li>
+    <li>There exists an extension $f: V(G) \to P$ of $\varphi$ that is an $L(2,1)$-labeling of $G$ if and only if there exists $g: S \to P$ such that $g(x) \in L(x)$ for all $x \in S$, $|g(u) - g(v)| \ge 2$ for all $u, v \in S$ with $uv \in E(G)$, and $g(u) \neq g(v)$ for all $u, v \in S$ with $\mathrm{dist}_G(u, v) = 2$.</li>
+  </ol>
+</div>
+
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> (1) Since $H = G - S$ is an induced subgraph, adjacency in $G$ and $H$ agrees on $V(H)$. Suppose distinct vertices $x, y \in V(H)$ satisfy $\mathrm{dist}_G(x, y) = 2$; then $xy \notin E(G)$ and there exists a common neighbor $z \in V(G)$. If $z \in S$, then $z$ would have at least two distinct neighbors $x, y$ in $V(H)$, contradicting the hypothesis. Thus $z \in V(H)$, so $x\text{--}z\text{--}y$ is a path of length $2$ in $H$ and $\mathrm{dist}_H(x, y) = 2$. Conversely, $\mathrm{dist}_H(x, y) = 2$ implies $xy \notin E(H)$ (hence $xy \notin E(G)$) and a common neighbor in $H \subseteq G$, giving $\mathrm{dist}_G(x, y) = 2$. Therefore $\varphi$ satisfies all constraints of $G$ internal to $V(H)$.</p>
+  <p class="indent">(2) Set $f|_{V(H)} = \varphi$ and $f|_S = g$. By (1), all constraints inside $V(H)$ hold automatically. Constraints inside $S$ are precisely those listed. For any cross-pair $(x, y) \in S \times V(H)$, if $xy \in E(G)$ then $|g(x) - \varphi(y)| \ge 2 \Longleftrightarrow g(x) \notin N_P[\varphi(y)]$, while if $\mathrm{dist}_G(x, y) = 2$ then $g(x) \neq \varphi(y)$. By equation (1), these conditions together are equivalent to $g(x) \in L(x)$ for every $x \in S$.<span class="qed">$\square$</span></p>
+</div>
+
+<h2>3. Local Structural Reductions of a Minimal Counterexample</h2>
+<p>Throughout this section, $G$ denotes a minimal counterexample to Theorem 1.1.</p>
+
+<div class="env">
+  <span class="env-head">Lemma 3.1.</span>
+  <span class="env-body">$G$ is connected, satisfies $\delta(G) \ge 2$, and has $|V(G)| \ge 7$.</span>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> Clearly $|V(G)| \ge 2$, since a single-vertex graph is trivially labeled by $0$. If $G$ is disconnected, each connected component has fewer than $|V(G)|$ vertices and therefore admits an $L(2,1)$-labeling into $P$ by minimality. Distinct components lie at infinite distance from one another, so combining their labelings produces an $L(2,1)$-labeling of $G$, a contradiction. Hence $G$ is connected.</p>
+  <p class="indent">An isolated vertex is ruled out by connectedness (and $|V(G)| \ge 2$). Suppose $G$ contains a vertex $v$ of degree $1$, with unique neighbor $u$. Set $S = \{v\}$ and apply Lemma 2.1. Every vertex in $V(G) \setminus S$ at distance $2$ from $v$ in $G$ must be a neighbor of $u$ other than $v$; since $\Delta(G) \le 3$, there are at most $2$ such vertices. Because $|N_P[\varphi(u)]| \le 3$, the number of forbidden labels for $v$ is at most $3 + 2 = 5$, so $|L(v)| \ge 10 - 5 = 5 \ge 1$. Assigning any color in $L(v)$ extends $\varphi$ to $G$, a contradiction.</p>
+  <p class="indent">Thus $G$ is connected and $\delta(G) \ge 2$. Every finite nonempty simple graph with minimum degree at least $2$ contains a cycle, so $|V(G)| \ge g(G) \ge 7$.<span class="qed">$\square$</span></p>
+</div>
+
+<div class="env">
+  <span class="env-head">Lemma 3.2.</span>
+  <span class="env-body">$G$ contains no two adjacent vertices of degree $2$.</span>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> Suppose $uv \in E(G)$ with $\deg_G(u) = \deg_G(v) = 2$. Set $S = \{u, v\}$. Each of $u, v$ has exactly one neighbor in $V(H) = V(G) \setminus S$, denoted $u'$ and $v'$ respectively (since $g(G) \ge 7$, $G$ is triangle-free and $u' \neq v'$). Hence Lemma 2.1 applies.</p>
+  <p class="indent">Count forbidden labels for $u$ in $G$: the external neighbor $u'$ forbids $|N_P[\varphi(u')]| \le 3$ colors, and the vertices in $V(H)$ at distance $2$ from $u$ are contained in the other at most $2$ neighbors of $u'$ together with $v'$ (reached via $v$), forbidding at most $3$ further colors. Thus $|L(u)| \ge 10 - (3 + 3) = 4$. By symmetry, $|L(v)| \ge 4$.</p>
+  <p class="indent">The only constraint internal to $S$ is $|g(u) - g(v)| \ge 2$. Choose any $g(u) \in L(u)$. Since $|N_P[g(u)]| \le 3 &lt; 4 \le |L(v)|$, the set $L(v) \setminus N_P[g(u)]$ is nonempty; selecting any $g(v)$ from it extends $\varphi$ to $G$, a contradiction.<span class="qed">$\square$</span></p>
+</div>
+
+<p>Before eliminating $2\text{--}3\text{--}2$ paths, we record a short list-labeling lemma for the three-vertex path.</p>
+
+<div class="env">
+  <span class="env-head">Lemma 3.3 ($(4,3,4)$ list lemma for $P_3$).</span>
+  <span class="env-body">Let $A, B, C \subseteq P$ satisfy $|A| \ge 4$, $|C| \ge 4$, and $|B| \ge 3$. Then there exists a triple $(a, b, c) \in A \times B \times C$ such that
+  $$|a - b| \ge 2, \qquad |c - b| \ge 2, \qquad a \neq c.$$</span>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> By shrinking the lists if necessary, assume $|A| = |C| = 4$ and $|B| = 3$. For each $t \in B$, consider $A_t = A \setminus N_P[t]$ and $C_t = C \setminus N_P[t]$. Since $|N_P[t]| \le 3$, both sets are nonempty. If no pair $(a, c) \in A_t \times C_t$ satisfies $a \neq c$, then $A_t$ and $C_t$ must be the same singleton $\{s\}$. This forces
+  $$A = C = N_P[t] \cup \{s\}, \qquad |N_P[t]| = 3, \qquad s \notin N_P[t].$$
+  In particular, $N_P[t] = \{t - 1, t, t + 1\}$ is a consecutive $3$-element block contained in the $4$-element set $A$. However, a $4$-element subset of $\mathbb{Z}$ contains at most <em>two</em> distinct consecutive $3$-element blocks: if it contained $\{r - 1, r, r + 1\}$, $\{s - 1, s, s + 1\}$, and $\{t - 1, t, t + 1\}$ with $r &lt; s &lt; t$, then $t - r \ge 2$, yielding five distinct integers $r - 1 &lt; s - 1 &lt; t - 1 &lt; t &lt; t + 1$ in $A$, a contradiction. Since $|B| = 3$, at least one $t \in B$ avoids failure, yielding distinct $a \in A_t$ and $c \in C_t$ with the required properties.<span class="qed">$\square$</span></p>
+</div>
+
+<div class="env">
+  <span class="env-head">Lemma 3.4.</span>
+  <span class="env-body">$G$ contains no $2\text{--}3\text{--}2$ path, i.e., no path $u\text{--}v\text{--}w$ with $\deg_G(u) = \deg_G(w) = 2$ and $\deg_G(v) = 3$.</span>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> Suppose such a path $u\text{--}v\text{--}w$ exists in $G$, and set $S = \{u, v, w\}$. Because $g(G) \ge 7$, there is no edge $uw$, and each of $u, v, w$ has exactly one neighbor in $V(H) = V(G) \setminus S$, denoted $u', v', w'$ (which are pairwise distinct by $g(G) \ge 7$, though any coincidence would only reduce the forbidden unions). Thus Lemma 2.1 applies.</p>
+  <p class="indent">Count forbidden labels in $G$:</p>
+  <ul>
+    <li>For $u$: its external neighbor $u'$ forbids at most $3$ colors, and vertices in $V(H)$ at distance $2$ from $u$ are limited to the other at most $2$ neighbors of $u'$ together with $v'$ (at most $3$ vertices total). Hence $|L(u)| \ge 10 - (3 + 3) = 4$.</li>
+    <li>For $w$: symmetrically, $|L(w)| \ge 4$.</li>
+    <li>For $v$: its external neighbor $v'$ forbids at most $3$ colors, and vertices in $V(H)$ at distance $2$ from $v$ are limited to the other at most $2$ neighbors of $v'$ together with $u'$ and $w'$ (at most $4$ vertices total). Hence $|L(v)| \ge 10 - (3 + 4) = 3$.</li>
+  </ul>
+  <p>The internal $G$-constraints on $S$ are precisely $|g(u) - g(v)| \ge 2$, $|g(w) - g(v)| \ge 2$, and $g(u) \neq g(w)$ (since $\mathrm{dist}_G(u, w) = 2$). By Lemma 3.3, there exists a valid assignment $(g(u), g(v), g(w)) \in L(u) \times L(v) \times L(w)$, extending $\varphi$ to $G$, a contradiction.<span class="qed">$\square$</span></p>
+</div>
+
+<h2>4. Facial Closed Walks and Discharging</h2>
+
+<p>By Lemma 3.1, the minimal counterexample $G$ is a connected finite simple planar graph. Fix a plane embedding of $G$ and its associated rotation system: replace each undirected edge $e$ by a pair of opposite directed half-edges (<em>darts</em>) $\vec{e}, \alpha(\vec{e})$, and let $\sigma_v$ be the cyclic permutation ordering all darts leaving vertex $v$ counterclockwise around $v$. The <em>face-boundary permutation</em> is defined by $\rho(\vec{e}) = \sigma_{\mathrm{head}(\vec{e})}(\alpha(\vec{e}))$.</p>
+
+<p class="indent">Because $G$ is connected, the faces $f \in F(G)$ are in bijection with the orbits of $\rho$: each face $f$ is traced by a single closed facial walk
+$$W_f = (v_0, e_0, v_1, e_1, \dots, v_{\ell-1}, e_{\ell-1}, v_0),$$
+whose <em>length</em> $\ell(f) = |\partial f|$ is the number of dart appearances in the orbit (so a bridge contributes $2$ to its incident face's length). Thus the handshaking identity $\sum_{f \in F(G)} \ell(f) = 2|E(G)|$ and Euler's formula $|V(G)| - |E(G)| + |F(G)| = 2$ hold (even if $G$ contains bridges or cut-vertices).</p>
+
+<div class="env">
+  <span class="env-head">Lemma 4.1.</span>
+  <span class="env-body">For every face $f \in F(G)$ of a minimal counterexample $G$:</span>
+  <ol class="env-body">
+    <li>The facial walk $W_f$ never immediately backtracks along an edge, i.e., $\vec{e}_{i+1} \neq \alpha(\vec{e}_i)$ for all $i \in \mathbb{Z}_{\ell(f)}$.</li>
+    <li>$\ell(f) \ge g(G) \ge 7$.</li>
+    <li>If $\ell(f) = 7$, then $W_f$ is a simple $7$-cycle.</li>
+  </ol>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> (1) By Lemma 3.1, $\delta(G) \ge 2$, so each cyclic permutation $\sigma_v$ has no fixed points. Hence $\vec{e}_{i+1} = \sigma_{v_{i+1}}(\alpha(\vec{e}_i)) \neq \alpha(\vec{e}_i)$ for every step $i$.</p>
+  <p class="indent">(2)–(3) Interpret indices of $W_f$ modulo $\ell(f)$. Suppose $W_f$ repeats a vertex, i.e., there exist $i \in \mathbb{Z}_{\ell(f)}$ and $1 \le k &lt; \ell(f)$ such that $v_i = v_{i+k}$. Choose such a pair $(i, k)$ with $k$ minimal. By minimality of $k$, the closed subwalk $Q = (v_i, e_i, v_{i+1}, \dots, e_{i+k-1}, v_{i+k})$ has no repeated internal vertices and no internal vertex equal to $v_i$. If $k = 1$, then $e_i$ is a loop, contradicting simplicity. If $k = 2$, then both $e_i$ and $e_{i+1}$ join $v_i$ and $v_{i+1}$; since $G$ has no parallel edges, $e_{i+1} = e_i$ and thus $\vec{e}_{i+1} = \alpha(\vec{e}_i)$, contradicting (1). Therefore $k \ge 3$, so $Q$ is a simple cycle of length $k$. By the girth hypothesis, $7 \le g(G) \le k &lt; \ell(f)$, proving $\ell(f) &gt; 7$. On the other hand, if $W_f$ repeats no vertex, then $W_f$ is itself a simple cycle of length $\ell(f)$, so $\ell(f) \ge g(G) \ge 7$. Combining both cases establishes (2) and (3).<span class="qed">$\square$</span></p>
+</div>
+
+<p>We now assign initial charges to all vertices and faces of $G$:
+$$\mathrm{ch}(v) = 2\deg_G(v) - 6 \quad (v \in V(G)), \qquad \mathrm{ch}(f) = \ell(f) - 6 \quad (f \in F(G)).$$
+By the handshaking lemma and Euler's formula, the total initial charge is</p>
+<div class="eq-row">
+  <div class="eq-math">$$\sum_{v \in V(G)} (2\deg_G(v) - 6) + \sum_{f \in F(G)} (\ell(f) - 6) = 4|E| - 6|V| + 2|E| - 6|F| = 6(|E| - |V| - |F|) = -12.$$</div>
+  <div class="eq-num">(2)</div>
+</div>
+
+<p><strong>Discharging rule (R).</strong> For each face $f \in F(G)$ and each index $i \in \mathbb{Z}_{\ell(f)}$ along $W_f = (v_0, e_0, \dots, v_{\ell-1}, e_{\ell-1}, v_0)$ such that $\deg_G(v_i) = 2$, face $f$ transfers charge $1$ to vertex $v_i$ (counted with multiplicity: if the same degree-$2$ vertex appears twice on $W_f$, face $f$ sends charge $1$ for each appearance, totaling $2$).</p>
+
+<p class="indent">Let $\mathrm{ch}^*$ denote the resulting final charge. Because rule (R) only redistributes charge, the sum of all final charges remains $-12$.</p>
+
+<ul>
+  <li><strong>Final charge of vertices.</strong> Each appearance of a vertex $v$ at index $i$ along a facial walk corresponds bijectively to its outgoing dart $\vec{e}_i$ (with $\mathrm{tail}(\vec{e}_i) = v$). Thus every vertex $v$ appears exactly $\deg_G(v)$ times in total across all facial walks. If $\deg_G(v) = 3$, then $v$ neither sends nor receives charge, so $\mathrm{ch}^*(v) = 2 \cdot 3 - 6 = 0$. If $\deg_G(v) = 2$, then $v$ receives exactly $2$ units of charge, so $\mathrm{ch}^*(v) = (2 \cdot 2 - 6) + 2 = 0$.</li>
+  <li><strong>Final charge of faces.</strong> Let $n_2(f) = |\{i \in \mathbb{Z}_{\ell(f)} : \deg_G(v_i) = 2\}|$ be the number of degree-$2$ appearances along $W_f$, so that $\mathrm{ch}^*(f) = \ell(f) - 6 - n_2(f)$. Consider any two distinct indices $i, j \in \mathbb{Z}_{\ell(f)}$ with $\deg_G(v_i) = \deg_G(v_j) = 2$. Their cyclic distance in $\mathbb{Z}_{\ell(f)}$ cannot be $1$, since then $v_i$ and $v_{i+1}$ would be adjacent degree-$2$ vertices, contradicting Lemma 3.2. Nor can their cyclic distance be $2$: assuming $j \equiv i + 2 \pmod{\ell(f)}$, if $v_i = v_{i+2}$ then simplicity forces $e_{i+1} = e_i$, contradicting Lemma 4.1(1); if $v_i \neq v_{i+2}$, then $v_i\text{--}v_{i+1}\text{--}v_{i+2}$ is a path of length $2$, and Lemma 3.2 together with $\delta(G) \ge 2$ and $\Delta(G) \le 3$ forces $\deg_G(v_{i+1}) = 3$, producing a $2\text{--}3\text{--}2$ path and contradicting Lemma 3.4. Consequently, distinct degree-$2$ appearances along $W_f$ have cyclic spacing at least $3$, which yields
+  $$n_2(f) \le \left\lfloor \frac{\ell(f)}{3} \right\rfloor.$$
+  If $\ell(f) \ge 8$, then $\mathrm{ch}^*(f) \ge \ell(f) - 6 - \lfloor \ell(f)/3 \rfloor \ge 0$: explicitly, $8 - 6 - 2 = 0$ for $\ell = 8$, $9 - 6 - 3 = 0$ for $\ell = 9$, and $\ell - 6 - \lfloor \ell/3 \rfloor \ge \frac{2}{3}\ell - 6 &gt; 0$ for all $\ell \ge 10$. If $\ell(f) = 7$, then $n_2(f) \le \lfloor 7/3 \rfloor = 2$, and whenever $n_2(f) \le 1$ we have $\mathrm{ch}^*(f) = 7 - 6 - n_2(f) \ge 0$.</li>
+</ul>
+
+<p>Since the total final charge is $-12 &lt; 0$, at least one face must end with strictly negative charge. By the analysis above and Lemma 4.1(3), such a face must be a $7$-face bounded by a simple $7$-cycle carrying exactly two degree-$2$ vertices at cyclic distance $3$ and $4$.</p>
+
+<div class="env">
+  <span class="env-head">Proposition 4.2.</span>
+  <span class="env-body">The minimal counterexample $G$ contains a face $f$ of length $7$ whose boundary is a simple $7$-cycle $C = z\text{--}a\text{--}b\text{--}w\text{--}c\text{--}d\text{--}e\text{--}z$ with $\deg_G(z) = \deg_G(w) = 2$ and $\deg_G(a) = \deg_G(b) = \deg_G(c) = \deg_G(d) = \deg_G(e) = 3$.</span>
+</div>
+
+<h2>5. Local List Extension of a $7$-Face with Two Degree-$2$ Vertices</h2>
+<p>We show that the configuration guaranteed by Proposition 4.2 is reducible in $G$.</p>
+
+<h3>5.1. Local distance structure and external list lower bounds</h3>
+
+<div class="env">
+  <span class="env-head">Lemma 5.1.</span>
+  <span class="env-body">Let $C = z\text{--}a\text{--}b\text{--}w\text{--}c\text{--}d\text{--}e\text{--}z$ be as in Proposition 4.2. Set $S = V(C)$ and $H = G - S$, and let $a', b', c', d', e'$ denote the neighbors of $a, b, c, d, e$ outside $C$. Then:</span>
+  <ol class="env-body">
+    <li>$C$ is chordless ($z, w$ have no neighbor in $V(H)$, and each of $a, b, c, d, e$ has exactly one).</li>
+    <li>The vertices $a', b', c', d', e'$ are pairwise distinct (no two vertices of $C$ share an external neighbor).</li>
+    <li>The set $\{a', b', c', d', e'\}$ is independent in $G$ (no two external neighbors of $C$ are adjacent).</li>
+    <li>For all $u, v \in V(C)$, $\mathrm{dist}_G(u, v) = 1 \Longleftrightarrow \mathrm{dist}_C(u, v) = 1$ and $\mathrm{dist}_G(u, v) = 2 \Longleftrightarrow \mathrm{dist}_C(u, v) = 2$. In particular, $\mathrm{dist}_G(z, w) \ge 3$.</li>
+    <li>For any $L(2,1)$-labeling $\varphi: V(H) \to P$, the exact external available lists $Z = L(z)$, $A = L(a)$, $B = L(b)$, $W = L(w)$, $C_0 = L(c)$, $D = L(d)$, and $E = L(e)$ defined by (1) satisfy
+    $$(|Z|, |A|, |B|, |W|, |C_0|, |D|, |E|) \ge (8, 4, 4, 8, 4, 3, 4).$$</li>
+  </ol>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> Any two vertices $u, v \in V(C)$ satisfy $\mathrm{dist}_C(u, v) \le 3$.</p>
+  <p class="indent">(1) A chord $uv \in E(G) \setminus E(C)$ together with a shortest $u\text{--}v$ arc along $C$ would form a cycle of length at most $4$, contradicting $g(G) \ge 7$. Thus every vertex of $S$ has at most one neighbor in $V(H)$.</p>
+  <p class="indent">(2) If distinct vertices $u, v \in \{a, b, c, d, e\}$ shared a common neighbor $x \in V(H)$, then the path $u\text{--}x\text{--}v$ together with a shortest $u\text{--}v$ arc along $C$ would form a cycle of length at most $5$, contradicting $g(G) \ge 7$.</p>
+  <p class="indent">(3) If distinct vertices $u, v \in \{a, b, c, d, e\}$ satisfied $u'v' \in E(G)$, then $u\text{--}u'\text{--}v'\text{--}v$ together with a shortest $u\text{--}v$ arc along $C$ would form a cycle of length at most $6$, contradicting $g(G) \ge 7$.</p>
+  <p class="indent">(4) By (1), $C$ is an induced subgraph of $G$, so distance-$1$ pairs agree. If $\mathrm{dist}_C(u, v) = 2$, then $uv \notin E(G)$ and $u, v$ share a common neighbor on $C$, giving $\mathrm{dist}_G(u, v) = 2$. Conversely, if $\mathrm{dist}_G(u, v) = 2$, then $uv \notin E(G)$ and $u, v$ share a common neighbor $x \in V(G)$; by (2), $x \notin V(H)$, so $x \in V(C)$ and hence $\mathrm{dist}_C(u, v) = 2$. Since $\mathrm{dist}_C(z, w) = 3$, it follows in particular that $\mathrm{dist}_G(z, w) \ge 3$.</p>
+  <p class="indent">(5) By (1), Lemma 2.1 applies. Any vertex in $V(H)$ at distance $2$ in $G$ from $v \in V(C)$ is reached either via $v'$ (at most $2$ other neighbors of $v'$, since $\Delta(G) \le 3$) or via a cycle neighbor of $v$ followed by its external neighbor. Counting distinct external sources (duplicates and coinciding colors only shrink forbidden sets):</p>
+  <ul>
+    <li>$z$: no external neighbor; at most $2$ external distance-$2$ vertices ($a', e'$). Thus $|Z| \ge 10 - 2 = 8$.</li>
+    <li>$w$: symmetric to $z$ (at most $b', c'$); thus $|W| \ge 8$.</li>
+    <li>$a$: external neighbor $a'$ forbids at most $3$ colors; external distance-$2$ vertices are at most the other $2$ neighbors of $a'$ plus $b'$ (since $z$ has no external neighbor), forbidding at most $3$ more colors. Thus $|A| \ge 10 - 6 = 4$.</li>
+    <li>$b$: external neighbor $b'$ forbids at most $3$ colors; external distance-$2$ vertices are at most the other $2$ neighbors of $b'$ plus $a'$. Thus $|B| \ge 4$.</li>
+    <li>$c, e$: symmetric to $b, a$, respectively; thus $|C_0| \ge 4$ and $|E| \ge 4$.</li>
+    <li>$d$: external neighbor $d'$ forbids at most $3$ colors; external distance-$2$ vertices are at most the other $2$ neighbors of $d'$ plus $c'$ and $e'$ (at most $4$ vertices). Thus $|D| \ge 10 - (3 + 4) = 3$.<span class="qed">$\square$</span></li>
+  </ul>
+</div>
+
+<div class="figure-wrap">
+  <svg viewBox="0 0 600 258" width="540" xmlns="http://www.w3.org/2000/svg" font-family="KaTeX_Main, 'Times New Roman', Times, serif">
+    <!-- External edges (solid) -->
+    <line x1="258.5" y1="84.5" x2="293.0" y2="57.0" stroke="#111" stroke-width="1.25"/>
+    <line x1="272.2" y1="142.2" x2="314.0" y2="151.7" stroke="#111" stroke-width="1.25"/>
+    <line x1="172.8" y1="189.2" x2="154.0" y2="228.0" stroke="#111" stroke-width="1.25"/>
+    <line x1="131.8" y1="142.2" x2="90.0" y2="151.7" stroke="#111" stroke-width="1.25"/>
+    <line x1="145.5" y1="84.5" x2="111.0" y2="57.0" stroke="#111" stroke-width="1.25"/>
+
+    <!-- Dashed stubs in G - V(C) (at most 2 per external neighbor) -->
+    <!-- a' = (293,57), outward dir ~ (0.782,-0.623) -->
+    <line x1="293.0" y1="57.0" x2="319.0" y2="49.5" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <line x1="293.0" y1="57.0" x2="303.5" y2="31.5" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <!-- b' = (314,151.7), outward dir ~ (0.975,0.223) -->
+    <line x1="314.0" y1="151.7" x2="338.8" y2="142.0" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <line x1="314.0" y1="151.7" x2="336.5" y2="167.2" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <!-- c' = (154,228), outward dir ~ (-0.434,0.901) -->
+    <line x1="154.0" y1="228.0" x2="131.0" y2="241.0" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <line x1="154.0" y1="228.0" x2="155.5" y2="253.0" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <!-- d' = (90,151.7), outward dir ~ (-0.975,0.223) -->
+    <line x1="90.0" y1="151.7" x2="65.2" y2="142.0" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <line x1="90.0" y1="151.7" x2="67.5" y2="167.2" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <!-- e' = (111,57), outward dir ~ (-0.782,-0.623) -->
+    <line x1="111.0" y1="57.0" x2="85.0" y2="49.5" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+    <line x1="111.0" y1="57.0" x2="100.5" y2="31.5" stroke="#555" stroke-width="1.05" stroke-dasharray="3.2,2.5"/>
+
+    <!-- Subtle face fill -->
+    <polygon points="202,58 258.5,84.5 272.2,142.2 231.2,189.2 172.8,189.2 131.8,142.2 145.5,84.5"
+             fill="#f4f6f9" stroke="#111" stroke-width="2.0" stroke-linejoin="round"/>
+
+    <!-- Face center label -->
+    <text x="202" y="124" text-anchor="middle" font-size="13" font-style="italic" fill="#111">f</text>
+    <text x="202" y="141" text-anchor="middle" font-size="10.2" fill="#333">(|∂f| = 7)</text>
+
+    <!-- Degree-2 vertices (z, w): hollow thick circles -->
+    <circle cx="202.0" cy="58.0" r="6.6" fill="#fff" stroke="#111" stroke-width="2.3"/>
+    <circle cx="231.2" cy="189.2" r="6.6" fill="#fff" stroke="#111" stroke-width="2.3"/>
+
+    <!-- Degree-3 vertices (a, b, c, d, e): filled circles -->
+    <circle cx="258.5" cy="84.5" r="5.8" fill="#111"/>
+    <circle cx="272.2" cy="142.2" r="5.8" fill="#111"/>
+    <circle cx="172.8" cy="189.2" r="5.8" fill="#111"/>
+    <circle cx="131.8" cy="142.2" r="5.8" fill="#111"/>
+    <circle cx="145.5" cy="84.5" r="5.8" fill="#111"/>
+
+    <!-- External neighbor vertices (a', b', c', d', e'): hollow thin circles -->
+    <circle cx="293.0" cy="57.0" r="4.6" fill="#fff" stroke="#222" stroke-width="1.25"/>
+    <circle cx="314.0" cy="151.7" r="4.6" fill="#fff" stroke="#222" stroke-width="1.25"/>
+    <circle cx="154.0" cy="228.0" r="4.6" fill="#fff" stroke="#222" stroke-width="1.25"/>
+    <circle cx="90.0" cy="151.7" r="4.6" fill="#fff" stroke="#222" stroke-width="1.25"/>
+    <circle cx="111.0" cy="57.0" r="4.6" fill="#fff" stroke="#222" stroke-width="1.25"/>
+
+    <!-- Vertex labels (inside cycle) -->
+    <text x="202.0" y="79" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic">z</text>
+    <text x="242.5" y="96.5" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic">a</text>
+    <text x="255.0" y="143.5" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic">b</text>
+    <text x="223.0" y="177.5" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic">w</text>
+    <text x="180.5" y="177.5" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic">c</text>
+    <text x="149.0" y="143.5" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic">d</text>
+    <text x="161.5" y="96.5" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic">e</text>
+
+    <!-- External neighbor labels -->
+    <text x="291.5" y="47" text-anchor="middle" font-size="10.2" font-style="italic">a&#8242;</text>
+    <text x="322.0" y="140.5" text-anchor="start" font-size="10.2" font-style="italic">b&#8242;</text>
+    <text x="164.5" y="236" text-anchor="start" font-size="10.2" font-style="italic">c&#8242;</text>
+    <text x="82.0" y="140.5" text-anchor="end" font-size="10.2" font-style="italic">d&#8242;</text>
+    <text x="112.5" y="47" text-anchor="middle" font-size="10.2" font-style="italic">e&#8242;</text>
+
+    <!-- List lower bound labels -->
+    <text x="202.0" y="42" text-anchor="middle" font-size="9.6">|Z| ≥ 8</text>
+    <text x="268.0" y="101" text-anchor="start" font-size="9.6">|A| ≥ 4</text>
+    <text x="275.0" y="160" text-anchor="start" font-size="9.6">|B| ≥ 4</text>
+    <text x="234.0" y="210" text-anchor="start" font-size="9.6">|W| ≥ 8</text>
+    <text x="150.0" y="207" text-anchor="end" font-size="9.6">|C<tspan dy="2.2" font-size="7.2">0</tspan><tspan dy="-2.2">| ≥ 4</tspan></text>
+    <text x="125.5" y="162" text-anchor="end" font-size="9.6">|D| ≥ 3</text>
+    <text x="135.0" y="101" text-anchor="end" font-size="9.6">|E| ≥ 4</text>
+
+    <!-- Legend box -->
+    <rect x="380" y="42" width="206" height="156" rx="4" ry="4" fill="#fafafa" stroke="#cfd4dc" stroke-width="0.9"/>
+    <text x="394" y="62" font-size="8.7" font-weight="700" letter-spacing="0.06em" fill="#222">LOCAL STRUCTURE</text>
+    <line x1="394" y1="68" x2="572" y2="68" stroke="#d5dae2" stroke-width="0.7"/>
+
+    <circle cx="404" cy="88" r="5.6" fill="#fff" stroke="#111" stroke-width="2.1"/>
+    <text x="420" y="91.5" font-size="9.2" fill="#222">degree-2 vertex on <tspan font-style="italic">C</tspan></text>
+
+    <circle cx="404" cy="114" r="5.2" fill="#111"/>
+    <text x="420" y="117.5" font-size="9.2" fill="#222">degree-3 vertex on <tspan font-style="italic">C</tspan></text>
+
+    <circle cx="404" cy="140" r="4.4" fill="#fff" stroke="#222" stroke-width="1.25"/>
+    <text x="420" y="143.5" font-size="9.2" fill="#222">distinct external neighbor</text>
+    <text x="420" y="155.5" font-size="8.4" fill="#444">(mutually nonadjacent in <tspan font-style="italic">G</tspan>)</text>
+
+    <line x1="394" y1="176" x2="414" y2="176" stroke="#555" stroke-width="1.15" stroke-dasharray="3.2,2.4"/>
+    <text x="420" y="179.5" font-size="9.2" fill="#222">at most 2 edges in <tspan font-style="italic">G</tspan> − <tspan font-style="italic">V</tspan>(<tspan font-style="italic">C</tspan>)</text>
+  </svg>
+  <div class="figure-caption"><strong>Figure 1.</strong> The unique remaining reducible configuration: a $7$-face bounded by a simple $7$-cycle $C = z\text{--}a\text{--}b\text{--}w\text{--}c\text{--}d\text{--}e\text{--}z$ with two degree-$2$ vertices $z, w$ and five degree-$3$ vertices $a, b, c, d, e$. By Lemma 5.1, the external neighbors $a', b', c', d', e'$ are pairwise distinct and mutually nonadjacent in $G$, and the exact external available lists satisfy the lower bounds shown beside each vertex (with $C_0 = L(c)$).</div>
+</div>
+
+<p>By Lemma 2.1 and Lemma 5.1(4)–(5), reducing the configuration of Proposition 4.2 follows immediately from the next purely combinatorial list-labeling theorem over the linear palette $P = \{0, \dots, 9\}$.</p>
+
+<div class="env">
+  <span class="env-head">Theorem 5.2 (Abstract $7$-cycle list lemma).</span>
+  <span class="env-body">Let $Z, A, B, W, C, D, E \subseteq P = \{0, 1, \dots, 9\}$ satisfy
+  $$|Z| \ge 8, \quad |A| \ge 4, \quad |B| \ge 4, \quad |W| \ge 8, \quad |C| \ge 4, \quad |D| \ge 3, \quad |E| \ge 4.$$
+  Then there exists a labeling $(z, a, b, w, c, d, e) \in Z \times A \times B \times W \times C \times D \times E$ satisfying all $L(2,1)$-constraints of the $7$-cycle $z\text{--}a\text{--}b\text{--}w\text{--}c\text{--}d\text{--}e\text{--}z$: the seven edges $ed, dc, ez, cw, za, ab, bw$ have label difference at least $2$, and the seven distance-$2$ pairs $\{e, c\}, \{z, d\}, \{w, d\}, \{e, a\}, \{c, b\}, \{z, b\}, \{w, a\}$ receive distinct labels.</span>
+</div>
+
+<p>Because shrinking lists can only make an extension harder, we replace the given lists by arbitrary fixed subsets and retain the same notation, assuming without loss of generality that
+$$|Z| = |W| = 8, \qquad |A| = |B| = |C| = |E| = 4, \qquad |D| = 3.$$
+Notice in particular that the fixed lists $A, B$ for the short path $a\text{--}b$ are independent of which candidate is chosen on the long path $e\text{--}d\text{--}c$.</p>
+
+<h3>5.2. Step 1: The long path $e\text{--}d\text{--}c$ yields at least two endpoint pairs</h3>
+<p>For each $d \in D$, define the set of legal ordered endpoint pairs supported by $d$:
+$$H(d) = \left\{(e, c) \in (E \setminus N_P[d]) \times (C \setminus N_P[d]) : e \neq c\right\},$$
+and set $\mathcal{H} = \bigcup_{d \in D} H(d)$.</p>
+
+<div class="env">
+  <span class="env-head">Lemma 5.3.</span>
+  <span class="env-body">$|\mathcal{H}| \ge 2$.</span>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> For every $d \in D$, the sets $E_d = E \setminus N_P[d]$ and $C_d = C \setminus N_P[d]$ are nonempty since $|E| = |C| = 4$ and $|N_P[d]| \le 3$. We consider two cases.</p>
+  <p class="indent"><em>Case 1:</em> There exists $d_0 \in D$ with $H(d_0) = \emptyset$. Then $E_{d_0}$ and $C_{d_0}$ must equal the same singleton $\{t\}$, whence $E = C = N_P[d_0] \cup \{t\}$ with $|N_P[d_0]| = 3$. As shown in the proof of Lemma 3.3, the $4$-element set $E$ contains at most two distinct consecutive $3$-element blocks, so at most two labels $d \in P$ satisfy $|E \cap N_P[d]| = 3$. Since $|D| = 3$, some $d_1 \in D$ satisfies $|E \cap N_P[d_1]| \le 2$, and therefore $|E_{d_1}| = |C_{d_1}| = |E \setminus N_P[d_1]| \ge 4 - 2 = 2$. Choosing any two distinct labels $u, v \in E_{d_1}$ yields two distinct ordered pairs $(u, v), (v, u) \in H(d_1) \subseteq \mathcal{H}$.</p>
+  <p class="indent"><em>Case 2:</em> $H(d) \neq \emptyset$ for every $d \in D$. Suppose for contradiction that $|\mathcal{H}| = 1$, say $\mathcal{H} = \{(p, q)\}$. Then $H(d) = \{(p, q)\}$ for all $d \in D$; in particular $p \neq q$, $p \in E_d$, and $q \in C_d$. If some $d \in D$ admitted $e \in E_d \setminus \{p, q\}$, then $(e, q) \in H(d)$ would be a second distinct pair, a contradiction. Hence $E_d \subseteq \{p, q\}$, meaning $E \setminus \{p, q\} \subseteq N_P[d]$ for all $d \in D$, and therefore
+  $$E \setminus \{p, q\} \subseteq \bigcap_{d \in D} N_P[d].$$
+  The left-hand side has size at least $4 - 2 = 2$. However, writing $D = \{d_1 &lt; d_2 &lt; d_3\}$, we have $d_3 - d_1 \ge 2$, so $N_P[d_1] \cap N_P[d_3]$ is empty if $d_3 - d_1 \ge 3$ and equals the singleton $\{d_1 + 1\}$ if $d_3 - d_1 = 2$. Thus <span class="nw">$|\bigcap_{d \in D} N_P[d]| \le 1$,</span> a contradiction. Hence $|\mathcal{H}| \ge 2$.<span class="qed">$\square$</span></p>
+</div>
+
+<h3>5.3. Step 2: Short-path blocking and complete classification of all $38$ patterns</h3>
+<p>Fix a valid long-path candidate $(e, d, c)$ with $d \in D$ and $(e, c) \in H(d)$. To extend it to the remaining four vertices $(z, a, b, w)$, set
+$$F = Z \setminus (N_P[e] \cup \{d\}), \qquad G = W \setminus (N_P[c] \cup \{d\}), \qquad X = A \setminus \{e\}, \qquad Y = B \setminus \{c\}.$$
+Immediately, $|F| \ge 8 - 4 = 4$, $|G| \ge 8 - 4 = 4$, $|X| \ge 4 - 1 = 3$, and $|Y| \ge 4 - 1 = 3$. Call an ordered pair $(x, y) \in X \times Y$ a <em>legal short pair</em> if $|x - y| \ge 2$, and let $p = |\{(x, y) \in X \times Y : |x - y| \ge 2\}|$.</p>
+
+<p class="indent">Given any legal short pair $(x, y)$, setting $a = x$ and $b = y$ leaves $F \setminus (N_P[x] \cup \{y\})$ as the exact available list for $z$, and $G \setminus (N_P[y] \cup \{x\})$ as the exact available list for $w$. Since $z$ and $w$ have no mutual constraint on the $7$-cycle, they may be colored independently whenever both remaining sets are nonempty. Because $|F| \ge 4$ and $|N_P[x] \cup \{y\}| \le 4$, we have $F \setminus (N_P[x] \cup \{y\}) = \emptyset \Longleftrightarrow F = N_P[x] \cup \{y\}$ (which forces $|F| = 4$, $|N_P[x]| = 3$, and $y \notin N_P[x]$), and symmetrically for $G$.</p>
+
+<div class="env">
+  <span class="env-head">Lemma 5.4 (Short-path blocking criterion).</span>
+  <span class="env-body">The long-path candidate $(e, d, c)$ fails to extend to the $7$-cycle if and only if every legal short pair $(x, y) \in X \times Y$ ($|x - y| \ge 2$) satisfies</span>
+  <div class="eq-row">
+    <div class="eq-math">$$F = N_P[x] \cup \{y\} \qquad \text{or} \qquad G = N_P[y] \cup \{x\}.$$</div>
+    <div class="eq-num">(3)</div>
+  </div>
+</div>
+
+<p>We call a quadruple $(X, Y, F, G)$ of subsets of $P$ a <em>full-blocking pattern</em> if $|X| = |Y| = 3$, $|F| = |G| = 4$, and every legal short pair $(x, y) \in X \times Y$ satisfies (3).</p>
+
+<div class="env">
+  <span class="env-head">Lemma 5.5 (Cardinality and no single-sided blocking).</span>
+  <span class="env-body">Let $X, Y \subseteq P$ satisfy $|X|, |Y| \ge 3$, and let $F, G \subseteq P$ satisfy $|F|, |G| \ge 4$. If every legal short pair $(x, y) \in X \times Y$ satisfies (3), then:</span>
+  <ol class="env-body">
+    <li>The number of legal short pairs satisfies $p \ge 2$.</li>
+    <li>$F$ alone blocks at most $2$ legal short pairs, and $G$ alone blocks at most $2$. Moreover, any $4$-element set blocking exactly $2$ legal short pairs must be a consecutive $4$-block $\{r, r + 1, r + 2, r + 3\}$, and both blocked pairs satisfy $|x - y| = 2$.</li>
+    <li>$p \in \{2, 3\}$ and $|X| = |Y| = 3$.</li>
+    <li>Neither $F$ nor $G$ alone blocks all $p$ legal short pairs; consequently $|F| = |G| = 4$.</li>
+  </ol>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> (1) For each $y \in Y$, $|N_P[y]| \le 3$, so $|X \setminus N_P[y]| \ge |X| - 3$. If $|X| \ge 4$, then $p \ge |Y| \ge 3 \ge 2$; symmetrically, $|Y| \ge 4$ gives $p \ge 3$. Suppose $|X| = |Y| = 3$. If every $y \in Y$ participates in at least one legal pair, then $p \ge 3 \ge 2$. Otherwise some $y_0 \in Y$ satisfies $X \subseteq N_P[y_0]$, forcing $X = N_P[y_0] = \{y_0 - 1, y_0, y_0 + 1\}$. No other $y \in P \setminus \{y_0\}$ contains all three elements of $X$, so the remaining two elements of $Y \setminus \{y_0\}$ each contribute at least $1$ legal pair, yielding $p \ge 2$.</p>
+  <p class="indent">(2) If $F = N_P[x] \cup \{y\}$ with $|F| \ge 4$, then $|F| = 4$, $N_P[x]$ is a consecutive $3$-element block inside $F$ (so $x$ is uniquely determined by that block), and $y$ is the unique element of $F \setminus N_P[x]$. As in Lemma 3.3, $F$ contains at most two distinct consecutive $3$-element blocks, so $F$ blocks at most $2$ pairs. If it contains exactly two such blocks centered at $s &lt; t$, then $|F| = 4$ forces $t = s + 1$, so $F = \{r, r + 1, r + 2, r + 3\}$ (where $r = s - 1$), whose two blocked pairs are $(r + 1, r + 3)$ and $(r + 2, r)$; both satisfy $|x - y| = 2$. The argument for $G$ is symmetric.</p>
+  <p class="indent">(3) By (2), $p \le 2 + 2 = 4$. Suppose for contradiction that $p = 4$. Then $F$ and $G$ must each block exactly $2$ pairs, so by (2) every legal pair satisfies $|x - y| = 2$. Every non-legal pair satisfies $|x - y| \le 1$. Hence $|x - y| \le 2$ for <em>all</em> $x \in X$ and $y \in Y$, which gives
+  $$Y \subseteq [\max(X) - 2,\ \min(X) + 2].$$
+  Since $|X| \ge 3$, we have $\max(X) - \min(X) \ge 2$, so this integer interval contains at most $5 - (\max(X) - \min(X)) \le 3$ integers. As $|Y| \ge 3$, equality holds: $X = Y = \{m, m + 1, m + 2\}$ for some $m$. But then the only legal pairs are $(m, m + 2)$ and $(m + 2, m)$, giving $p = 2 \neq 4$, a contradiction.</p>
+  <p class="indent">Thus $p \le 3$, and (1) gives $p \in \{2, 3\}$. If $|X| \ge 4$, then $3 \ge p \ge |Y|(|X| - 3)$ and $|Y| \ge 3$ force $|X| = 4$, $|Y| = 3$, and $|X \setminus N_P[y]| = 1$ for every $y \in Y$. Hence $X$ contains three distinct consecutive $3$-element blocks $N_P[y]$, impossible for a $4$-element set. Symmetrically $|Y| \ge 4$ is impossible, so $|X| = |Y| = 3$.</p>
+  <p class="indent">(4) Suppose $G$ alone blocks all $p$ legal short pairs. By (1) and (2), $p = 2$, $G = \{r, r + 1, r + 2, r + 3\}$, and the two legal pairs must be $(r + 3, r + 1)$ and $(r, r + 2)$. Hence $\{r, r + 3\} \subseteq X$, so $\max(X) - \min(X) \ge 3$. By (3), $|Y| = 3$, so the third element $y_0 \in Y \setminus \{r + 1, r + 2\}$ contributes $0$ legal pairs; this forces $X \subseteq N_P[y_0]$, whence $\max(X) - \min(X) \le 2$, a contradiction. By symmetry, $F$ alone cannot block all legal pairs either. Thus each of $F, G$ blocks at least one pair, forcing $|F| = |G| = 4$.<span class="qed">$\square$</span></p>
+</div>
+
+<p>We now classify every full-blocking pattern $(X, Y, F, G)$ with $|X| = |Y| = 3$, $|F| = |G| = 4$, and $p \in \{2, 3\}$. For each $y \in Y$, let its <em>contribution</em> be $c(y) = |\{x \in X : |x - y| \ge 2\}| = |X \setminus N_P[y]|$, so $\sum_{y \in Y} c(y) = p \in \{2, 3\}$.</p>
+<ul>
+  <li><strong>Branch A (some $y_0 \in Y$ has $c(y_0) = 0$).</strong> Then $X \subseteq N_P[y_0]$. Since $|X| = 3 \ge |N_P[y_0]|$, we must have $y_0 \in \{1, \dots, 8\}$ and $X = \{y_0 - 1, y_0, y_0 + 1\}$ is a consecutive $3$-element block.</li>
+  <li><strong>Branch B (every $y \in Y$ has $c(y) \ge 1$).</strong> Since $\sum_{y \in Y} c(y) = p \le 3$ and $|Y| = 3$, every $y \in Y$ satisfies $c(y) = 1$, i.e., $|N_P[y] \cap X| = 2$. Write $X = \{\alpha &lt; \beta &lt; \gamma\}$. Any integer interval $N_P[y]$ containing two elements of $X$ must contain the median $\beta$, so $y \in N_P[\beta]$. Since $|Y| = 3 \ge |N_P[\beta]|$, we must have $\beta \in \{1, \dots, 8\}$ and $Y = \{\beta - 1, \beta, \beta + 1\}$. Checking the three centers: $y = \beta - 1$ requires $\beta - \alpha \in \{1, 2\}$; $y = \beta + 1$ requires $\gamma - \beta \in \{1, 2\}$; and $y = \beta$ requires exactly one of $\beta - \alpha, \gamma - \beta$ to equal $1$, i.e., $(\beta - \alpha, \gamma - \beta) \in \{(1, 2), (2, 1)\}$. In either case, swapping $(X, F) \leftrightarrow (Y, G)$ makes the new $X$ a consecutive $3$-element block $\{\beta - 1, \beta, \beta + 1\}$ containing the zero-contribution element $\beta$ in the new $Y$, reducing directly to Branch A.</li>
+</ul>
+
+<p>Thus, up to left–right swap $(X, F) \leftrightarrow (Y, G)$, we may assume $X = \{i, i + 1, i + 2\}$ for some $i \in \{0, \dots, 7\}$ and $i + 1 \in Y$. Translate by $\tilde{q} = q - i$, mapping $P$ onto $P_i = \{-i, 1 - i, \dots, 9 - i\}$, so that $\tilde{X} = \{0, 1, 2\}$, $1 \in \tilde{Y} \subseteq P_i$, and $\tilde{F}, \tilde{G} \subseteq P_i$ with $|\tilde{F}| = |\tilde{G}| = 4$.</p>
+
+<p class="indent">Observe that boundary clipping behaves cleanly: for any legal short pair $(\tilde{x}, \tilde{y}) \in \tilde{X} \times \tilde{Y}$ (with $|\tilde{x} - \tilde{y}| \ge 2$) and any $4$-element subset $\tilde{F} \subseteq P_i$, we have
+$$\tilde{F} = (N_{\mathbb{Z}}[\tilde{x}] \cap P_i) \cup \{\tilde{y}\} \quad \Longleftrightarrow \quad \tilde{F} = N_{\mathbb{Z}}[\tilde{x}] \cup \{\tilde{y}\} \text{ and } N_{\mathbb{Z}}[\tilde{x}] \subseteq P_i,$$
+because attaining cardinality $4$ forces $|N_{\mathbb{Z}}[\tilde{x}] \cap P_i| = 3$ (i.e., $N_{\mathbb{Z}}[\tilde{x}] \subseteq P_i$) and $\tilde{y} \notin N_{\mathbb{Z}}[\tilde{x}]$; the same holds for $\tilde{G}$. Since $\tilde{F}, \tilde{G} \subseteq P_i$ automatically enforces $N_{\mathbb{Z}}[\tilde{x}] \subseteq P_i$ and $N_{\mathbb{Z}}[\tilde{y}] \subseteq P_i$, solving the blocking condition over $\mathbb{Z}$ and retaining precisely those translates $i$ satisfying $\tilde{F}, \tilde{G} \subseteq P_i$ yields the exact classification in $P$.</p>
+
+<p class="indent">For $\tilde{X} = \{0, 1, 2\}$, Table 1 records the contribution $c(\tilde{y}) = |\{\tilde{x} \in \{0, 1, 2\} : |\tilde{x} - \tilde{y}| \ge 2\}|$ of every integer $\tilde{y} \in \mathbb{Z}$.</p>
+
+<div class="table-wrap">
+  <div class="table-caption"><strong>Table 1.</strong> Contribution counts $c(\tilde{y})$ relative to the normalized block $\tilde{X} = \{0, 1, 2\}$.</div>
+  <table class="booktabs compact">
+    <thead>
+      <tr>
+        <th>Integer $\tilde{y}$</th>
+        <th>$1$</th>
+        <th>$0,\, 2$</th>
+        <th>$-1,\, 3$</th>
+        <th>$\le -2$ or $\ge 4$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>$c(\tilde{y})$</td>
+        <td>$0$</td>
+        <td>$1$</td>
+        <td>$2$</td>
+        <td>$3$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Since $1 \in \tilde{Y}$, $|\tilde{Y}| = 3$, and $p = \sum_{\tilde{y} \in \tilde{Y}} c(\tilde{y}) \le 3$, the other two elements of $\tilde{Y}$ must be chosen from $\{-1, 0, 2, 3\}$ without taking both $-1$ and $3$ (which would give $p = 4$). Out of $\binom{4}{2} - 1 = 5$ possibilities, Table 2 expands all five candidates cell by cell, listing every legal short pair $(\tilde{x}, \tilde{y})$ together with its integer-line blockers $L(\tilde{x}, \tilde{y}) = N_{\mathbb{Z}}[\tilde{x}] \cup \{\tilde{y}\}$ and $R(\tilde{x}, \tilde{y}) = N_{\mathbb{Z}}[\tilde{y}] \cup \{\tilde{x}\}$ (all of size $4$).</p>
+
+<div class="table-wrap">
+  <div class="table-caption"><strong>Table 2.</strong> Complete cell-by-cell classification of the five normalized candidates $\tilde{Y}$ for $\tilde{X} = \{0, 1, 2\}$.</div>
+  <table class="booktabs">
+    <thead>
+      <tr>
+        <th>Row</th>
+        <th>$\tilde{Y}$</th>
+        <th>Legal $(\tilde{x}, \tilde{y})$</th>
+        <th>Left $L(\tilde{x}, \tilde{y})$</th>
+        <th>Right $R(\tilde{x}, \tilde{y})$</th>
+        <th>Full-blocking $(\tilde{F}, \tilde{G})$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mid">1</td>
+        <td class="mid">$\{-1, 0, 1\}$</td>
+        <td>$(1, -1)$<br>$(2, -1)$<br>$(2, 0)$</td>
+        <td>$\{-1, 0, 1, 2\}$<br>$\{-1, 1, 2, 3\}$<br>$\{0, 1, 2, 3\}$</td>
+        <td>$\{-2, -1, 0, 1\}$<br>$\{-2, -1, 0, 2\}$<br>$\{-1, 0, 1, 2\}$</td>
+        <td class="mid">$\emptyset$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="mid">2</td>
+        <td class="mid">$\{-1, 1, 2\}$</td>
+        <td>$(0, 2)$<br>$(1, -1)$<br>$(2, -1)$</td>
+        <td>$\{-1, 0, 1, 2\}$<br>$\{-1, 0, 1, 2\}$<br>$\{-1, 1, 2, 3\}$</td>
+        <td>$\{0, 1, 2, 3\}$<br>$\{-2, -1, 0, 1\}$<br>$\{-2, -1, 0, 2\}$</td>
+        <td class="mid">$(\{-1, 0, 1, 2\},\, \{-2, -1, 0, 2\})$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="mid">3</td>
+        <td class="mid">$\{0, 1, 2\}$</td>
+        <td>$(0, 2)$<br>$(2, 0)$</td>
+        <td>$\{-1, 0, 1, 2\}$<br>$\{0, 1, 2, 3\}$</td>
+        <td>$\{0, 1, 2, 3\}$<br>$\{-1, 0, 1, 2\}$</td>
+        <td class="mid">$(\{-1, 0, 1, 2\},\, \{-1, 0, 1, 2\})$<br>or $(\{0, 1, 2, 3\},\, \{0, 1, 2, 3\})$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="mid">4</td>
+        <td class="mid">$\{0, 1, 3\}$</td>
+        <td>$(0, 3)$<br>$(1, 3)$<br>$(2, 0)$</td>
+        <td>$\{-1, 0, 1, 3\}$<br>$\{0, 1, 2, 3\}$<br>$\{0, 1, 2, 3\}$</td>
+        <td>$\{0, 2, 3, 4\}$<br>$\{1, 2, 3, 4\}$<br>$\{-1, 0, 1, 2\}$</td>
+        <td class="mid">$(\{0, 1, 2, 3\},\, \{0, 2, 3, 4\})$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="mid">5</td>
+        <td class="mid">$\{1, 2, 3\}$</td>
+        <td>$(0, 2)$<br>$(0, 3)$<br>$(1, 3)$</td>
+        <td>$\{-1, 0, 1, 2\}$<br>$\{-1, 0, 1, 3\}$<br>$\{0, 1, 2, 3\}$</td>
+        <td>$\{0, 1, 2, 3\}$<br>$\{0, 2, 3, 4\}$<br>$\{1, 2, 3, 4\}$</td>
+        <td class="mid">$\emptyset$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Each entry in the last column of Table 2 follows by direct inspection:</p>
+<ul>
+  <li><strong>Row 1 ($p = 3$).</strong> The three sets $L$ are pairwise distinct and the three sets $R$ are pairwise distinct, so any pair $(\tilde{F}, \tilde{G})$ covers at most $1 + 1 = 2 &lt; 3$ pairs. Thus no solution exists.</li>
+  <li><strong>Row 2 ($p = 3$).</strong> Only $L = \{-1, 0, 1, 2\}$ appears twice (covering $(0, 2)$ and $(1, -1)$); all other $L$ and $R$ sets are distinct. Covering all three pairs forces $\tilde{F} = \{-1, 0, 1, 2\}$ and $\tilde{G} = R(2, -1) = \{-2, -1, 0, 2\}$.</li>
+  <li><strong>Row 3 ($p = 2$).</strong> By Lemma 5.5(4), $\tilde{F}$ and $\tilde{G}$ must each cover exactly one pair. Covering $(0, 2)$ with $\tilde{F}$ and $(2, 0)$ with $\tilde{G}$ yields $\tilde{F} = \tilde{G} = \{-1, 0, 1, 2\}$; the opposite assignment yields $\tilde{F} = \tilde{G} = \{0, 1, 2, 3\}$.</li>
+  <li><strong>Row 4 ($p = 3$).</strong> The reflection $\tilde{q} \mapsto 2 - \tilde{q}$ maps Row 2 bijectively onto Row 4. Directly, only $L = \{0, 1, 2, 3\}$ appears twice (covering $(1, 3)$ and $(2, 0)$), forcing $\tilde{F} = \{0, 1, 2, 3\}$ and $\tilde{G} = R(0, 3) = \{0, 2, 3, 4\}$.</li>
+  <li><strong>Row 5 ($p = 3$).</strong> The reflection $\tilde{q} \mapsto 2 - \tilde{q}$ maps Row 1 onto Row 5; all three $L$ sets and all three $R$ sets are distinct, giving no solution.</li>
+</ul>
+
+<div class="env">
+  <span class="env-head">Lemma 5.6 (Complete classification of full-blocking patterns).</span>
+  <span class="env-body">In the palette $P = \{0, 1, \dots, 9\}$, there are exactly <strong>$38$</strong> full-blocking patterns $(X, Y, F, G)$: $14$ with $p = 2$ and $24$ with $p = 3$. They are precisely the patterns listed in Table 3 together with their left–right swaps $(X, F) \leftrightarrow (Y, G)$ and palette reflections $q \mapsto 9 - q$.</span>
+</div>
+
+<div class="table-wrap">
+  <div class="table-caption"><strong>Table 3.</strong> The two generating templates for all $38$ full-blocking patterns in $P = \{0, 1, \dots, 9\}$.</div>
+  <table class="booktabs">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Short lists $X, Y$</th>
+        <th>Blocking lists $F, G$</th>
+        <th>Valid shifts $i$</th>
+        <th>Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mid"><strong>I</strong> ($p = 2$)</td>
+        <td class="mid">$X = Y = \{i, i + 1, i + 2\}$</td>
+        <td class="mid">$F = G = \{i - 1, i, i + 1, i + 2\}$<br>or $\{i, i + 1, i + 2, i + 3\}$</td>
+        <td class="mid">$i \in \{1, \dots, 7\}$<br>$i \in \{0, \dots, 6\}$</td>
+        <td class="mid">$14$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="mid"><strong>II</strong> ($p = 3$)</td>
+        <td class="mid">$X = \{i, i + 1, i + 2\}$<br>$Y = \{i, i + 1, i + 3\}$</td>
+        <td class="mid">$F = \{i, i + 1, i + 2, i + 3\}$<br>$G = \{i, i + 2, i + 3, i + 4\}$</td>
+        <td class="mid">$i \in \{0, 1, 2, 3, 4, 5\}$</td>
+        <td class="mid">$24$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof of counts and distinctness.</span> <em>Type I (from Row 3):</em> Each interior index $i \in \{1, \dots, 6\}$ contributes two distinct blocks $\{i - 1, i, i + 1, i + 2\}$ and $\{i, i + 1, i + 2, i + 3\}$; the boundary $i = 0$ yields only $\{0, 1, 2, 3\}$, and $i = 7$ yields only $\{6, 7, 8, 9\}$. The family is closed under both left–right swap and reflection $q \mapsto 9 - q$, giving exactly $6 \times 2 + 1 + 1 = 14$ distinct patterns (all with $p = 2$).</p>
+  <p class="indent"><em>Type II (from Rows 2 and 4):</em> In Row 4, the requirement $0 \le i$ and $i + 4 \le 9$ gives $i \in \{0, \dots, 5\}$ ($6$ patterns). In Row 2, the requirement $i - 2 \ge 0$ and $i + 2 \le 9$ gives $i \in \{2, \dots, 7\}$; setting <span class="nw">$k = 7 - i \in \{0, \dots, 5\}$,</span> the palette reflection $q \mapsto 9 - q$ maps
+  $$(\{i, i + 1, i + 2\},\, \{i - 1, i + 1, i + 2\},\, \{i - 1, i, i + 1, i + 2\},\, \{i - 2, i - 1, i, i + 2\})$$
+  precisely to
+  $$(\{k, k + 1, k + 2\},\, \{k, k + 1, k + 3\},\, \{k, k + 1, k + 2, k + 3\},\, \{k, k + 2, k + 3, k + 4\}),$$
+  which is Row 4 at shift $k$. For every Type II pattern, $X$ is a consecutive $3$-block whereas $Y$ is not, and in $Y$ the two smallest elements are adjacent while the largest is separated by a gap of $2$ (under reflection, the two largest elements are adjacent and the smallest is separated by a gap of $2$). Therefore, the four variants (original, left–right swap, reflection, and both) across all six shifts $i \in \{0, \dots, 5\}$ are pairwise distinct and disjoint from Type I, yielding $6 \times 4 = 24$ distinct patterns (all with $p = 3$). The total is $14 + 24 = 38$.<span class="qed">$\square$</span></p>
+</div>
+
+<h3>5.4. Step 3: Fixed-key uniqueness and proof of Theorem 5.2</h3>
+
+<div class="env">
+  <span class="env-head">Lemma 5.7 (Fixed-key uniqueness).</span>
+  <span class="env-body">Fix sets $A, B \subseteq P$ with $|A| = |B| = 4$. Consider all tuples $(e, c, X, Y, F, G)$ such that $e \in A$, $c \in B$, $e \neq c$, $X = A \setminus \{e\}$, $Y = B \setminus \{c\}$, $(X, Y, F, G)$ is a full-blocking pattern from Lemma 5.6, and
+  $$F \cap N_P[e] = G \cap N_P[c] = \emptyset.$$
+  Then at most one ordered pair $(e, c)$ arises among all such tuples.</span>
+</div>
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof.</span> Set $T = X \cup Y$. We first verify that every one of the $38$ full-blocking patterns satisfies three invariant properties:</p>
+  <ol>
+    <li>$T$ is a contiguous interval in the path graph $P_{10}$;</li>
+    <li>$X \cap Y \neq \emptyset$;</li>
+    <li>$N_P[T] \subseteq N_P[F] \cap N_P[G]$.</li>
+  </ol>
+  <p>Since all three properties are preserved by left–right swap $(X, F) \leftrightarrow (Y, G)$ and palette reflection $q \mapsto 9 - q$, it suffices to check the two base templates in Table 3:</p>
+  <ul>
+    <li><strong>Type I.</strong> Here $T = X = Y = \{i, i + 1, i + 2\}$, clearly an interval with $X \cap Y = T \neq \emptyset$. Since $T \subseteq F = G$, we have $N_P[T] \subseteq N_P[F] = N_P[F] \cap N_P[G]$.</li>
+    <li><strong>Type II.</strong> Here $X = \{i, i + 1, i + 2\}$ and $Y = \{i, i + 1, i + 3\}$, so $T = \{i, i + 1, i + 2, i + 3\}$ is an interval and $X \cap Y = \{i, i + 1\} \neq \emptyset$. Moreover, $F = T$ gives $N_P[T] = N_P[F]$. For $G = \{i, i + 2, i + 3, i + 4\}$, note that although $i + 1 \notin G$, we still have $i + 1 \in N_P[G]$ because $i, i + 2 \in G$. Checking both endpoints gives $i - 1 \in N_P[i] \subseteq N_P[G]$ (when $i \ge 1$) and $i + 4 \in G \subseteq N_P[G]$. Therefore $N_P[T] = P \cap \{i - 1, i, i + 1, i + 2, i + 3, i + 4\} \subseteq N_P[G]$, and hence $N_P[T] \subseteq N_P[F] \cap N_P[G]$.</li>
+  </ul>
+  <p class="indent">Now take any tuple $(e, c, X, Y, F, G)$ satisfying the hypotheses. By symmetry of the closed neighborhood relation ($u \in N_P[v] \Longleftrightarrow v \in N_P[u]$), the disjointness conditions $F \cap N_P[e] = G \cap N_P[c] = \emptyset$ imply $e \notin N_P[F]$ and $c \notin N_P[G]$. By property (3), we obtain $e, c \notin N_P[T]$. This simultaneously implies:</p>
+  <ul>
+    <li>$e, c \notin T$ (since $T \subseteq N_P[T]$);</li>
+    <li>neither $e$ nor $c$ is adjacent in $P_{10}$ to any vertex of $T$;</li>
+    <li>together with $e \neq c$ and $e, c \notin X \cup Y$, we have $A \cap B = (X \cup \{e\}) \cap (Y \cup \{c\}) = X \cap Y$.</li>
+  </ul>
+  <p class="indent">Consider the induced subgraph $P_{10}[A \cup B]$, where $A \cup B = T \cup \{e, c\}$. By property (1) and the absence of edges between $\{e, c\}$ and $T$, the interval $T$ is a connected component of $P_{10}[A \cup B]$, while $e$ and $c$ belong to other components (even if $e$ and $c$ are adjacent to each other). By property (2), $T \cap (A \cap B) = X \cap Y \neq \emptyset$, and since $A \cap B = X \cap Y \subseteq T$, no other component meets $A \cap B$. Thus <strong>$T$ is the unique connected component of $P_{10}[A \cup B]$ that intersects $A \cap B$</strong>. Hence $T$ is uniquely determined by the fixed key $(A, B)$, and consequently $\{e\} = A \setminus T$ and $\{c\} = B \setminus T$ are uniquely recovered.<span class="qed">$\square$</span></p>
+</div>
+
+<div class="figure-wrap">
+  <svg viewBox="0 0 600 282" width="560" xmlns="http://www.w3.org/2000/svg" font-family="KaTeX_Main, 'Times New Roman', Times, serif">
+    <!-- ========== PANEL (a): i = 3, x_k = 66 + k*52 ========== -->
+    <text x="16" y="17" font-size="8.9" font-weight="700" fill="#111">(a) Type I example (<tspan font-style="italic">i</tspan> = 3): dual-witness key with isolated endpoints</text>
+    <text x="16" y="29" font-size="7.5" fill="#444"><tspan font-style="italic">X</tspan> = <tspan font-style="italic">Y</tspan> = <tspan font-style="italic">T</tspan> = {3, 4, 5},  <tspan font-style="italic">F</tspan> = <tspan font-style="italic">G</tspan> = {2, 3, 4, 5} or {3, 4, 5, 6},  <tspan font-style="italic">A</tspan> = {0, 3, 4, 5},  <tspan font-style="italic">B</tspan> = {3, 4, 5, 8}</text>
+
+    <!-- Upper bracket N_P[T] = {2..6}: x=170..378 -->
+    <path d="M 157 54 L 157 47 L 391 47 L 391 54" fill="none" stroke="#808b9d" stroke-width="0.85"/>
+    <text x="274" y="43" text-anchor="middle" font-size="7.7" fill="#3e4959"><tspan font-style="italic">N</tspan><tspan dy="1.8" font-size="5.6">P</tspan><tspan dy="-1.8">[</tspan><tspan font-style="italic">T</tspan>] (forbidden for <tspan font-style="italic">e</tspan>, <tspan font-style="italic">c</tspan>)</text>
+
+    <!-- Shaded band for N_P[T] -->
+    <rect x="152" y="57" width="244" height="30" rx="15" ry="15" fill="#eef2f6" stroke="#d4dce6" stroke-width="0.7"/>
+
+    <!-- Baseline path P_10 -->
+    <line x1="66" y1="72" x2="534" y2="72" stroke="#c2c9d4" stroke-width="1.25"/>
+    <!-- Induced edges of P_10[A U B]: 3-4-5 -->
+    <line x1="222" y1="72" x2="326" y2="72" stroke="#111" stroke-width="2.8"/>
+
+    <!-- Endpoint markers e=0, c=8 -->
+    <text x="66" y="54" text-anchor="middle" font-size="8.6" font-weight="700" font-style="italic" fill="#111">e</text>
+    <text x="482" y="54" text-anchor="middle" font-size="8.6" font-weight="700" font-style="italic" fill="#111">c</text>
+
+    <!-- Nodes Panel (a) -->
+    <circle cx="66"  cy="72" r="10" fill="#fff" stroke="#111" stroke-width="2.0"/>
+    <circle cx="118" cy="72" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="170" cy="72" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="222" cy="72" r="10" fill="#1d2939" stroke="#1d2939" stroke-width="1.2"/>
+    <circle cx="274" cy="72" r="10" fill="#1d2939" stroke="#1d2939" stroke-width="1.2"/>
+    <circle cx="326" cy="72" r="10" fill="#1d2939" stroke="#1d2939" stroke-width="1.2"/>
+    <circle cx="378" cy="72" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="430" cy="72" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="482" cy="72" r="10" fill="#fff" stroke="#111" stroke-width="2.0"/>
+    <circle cx="534" cy="72" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+
+    <!-- Node numbers Panel (a) -->
+    <text x="66"  y="75.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111">0</text>
+    <text x="118" y="75.2" text-anchor="middle" font-size="8.8" fill="#555">1</text>
+    <text x="170" y="75.2" text-anchor="middle" font-size="8.8" fill="#555">2</text>
+    <text x="222" y="75.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff">3</text>
+    <text x="274" y="75.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff">4</text>
+    <text x="326" y="75.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff">5</text>
+    <text x="378" y="75.2" text-anchor="middle" font-size="8.8" fill="#555">6</text>
+    <text x="430" y="75.2" text-anchor="middle" font-size="8.8" fill="#555">7</text>
+    <text x="482" y="75.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111">8</text>
+    <text x="534" y="75.2" text-anchor="middle" font-size="8.8" fill="#555">9</text>
+
+    <!-- Membership labels below Panel (a) -->
+    <text x="66"  y="96" text-anchor="middle" font-size="7.5" font-style="italic" fill="#222">A</text>
+    <text x="222" y="96" text-anchor="middle" font-size="7.2" fill="#222"><tspan font-style="italic">A</tspan>∩<tspan font-style="italic">B</tspan></text>
+    <text x="274" y="96" text-anchor="middle" font-size="7.2" fill="#222"><tspan font-style="italic">A</tspan>∩<tspan font-style="italic">B</tspan></text>
+    <text x="326" y="96" text-anchor="middle" font-size="7.2" fill="#222"><tspan font-style="italic">A</tspan>∩<tspan font-style="italic">B</tspan></text>
+    <text x="482" y="96" text-anchor="middle" font-size="7.5" font-style="italic" fill="#222">B</text>
+
+    <!-- Lower bracket T = {3..5}: x=208..340 -->
+    <path d="M 210 101 L 210 107 L 338 107 L 338 101" fill="none" stroke="#111" stroke-width="0.9"/>
+    <text x="274" y="118" text-anchor="middle" font-size="7.4" fill="#111"><tspan font-style="italic">T</tspan> = unique component meeting <tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+    <text x="546" y="118" text-anchor="end" font-size="7.3" fill="#444"><tspan font-style="italic">A</tspan> \ <tspan font-style="italic">T</tspan> = {0} = {<tspan font-style="italic">e</tspan>},  <tspan font-style="italic">B</tspan> \ <tspan font-style="italic">T</tspan> = {8} = {<tspan font-style="italic">c</tspan>}</text>
+
+    <!-- ========== PANEL (b): i = 2, x_k = 66 + k*52 ========== -->
+    <text x="16" y="144" font-size="8.9" font-weight="700" fill="#111">(b) Type II example (<tspan font-style="italic">i</tspan> = 2): adjacent endpoints <tspan font-style="italic">e</tspan>, <tspan font-style="italic">c</tspan> still separate from <tspan font-style="italic">T</tspan></text>
+    <text x="16" y="156" font-size="7.5" fill="#444"><tspan font-style="italic">X</tspan> = {2, 3, 4},  <tspan font-style="italic">Y</tspan> = {2, 3, 5},  <tspan font-style="italic">T</tspan> = <tspan font-style="italic">F</tspan> = {2, 3, 4, 5},  <tspan font-style="italic">G</tspan> = {2, 4, 5, 6},  <tspan font-style="italic">A</tspan> = {2, 3, 4, 9},  <tspan font-style="italic">B</tspan> = {2, 3, 5, 8}</text>
+
+    <!-- Upper bracket N_P[T] = {1..6}: x=118..378 -->
+    <path d="M 105 181 L 105 174 L 391 174 L 391 181" fill="none" stroke="#808b9d" stroke-width="0.85"/>
+    <text x="248" y="170" text-anchor="middle" font-size="7.7" fill="#3e4959"><tspan font-style="italic">N</tspan><tspan dy="1.8" font-size="5.6">P</tspan><tspan dy="-1.8">[</tspan><tspan font-style="italic">T</tspan>] (forbidden for <tspan font-style="italic">e</tspan>, <tspan font-style="italic">c</tspan>)</text>
+
+    <!-- Shaded band for N_P[T] -->
+    <rect x="100" y="184" width="296" height="30" rx="15" ry="15" fill="#eef2f6" stroke="#d4dce6" stroke-width="0.7"/>
+
+    <!-- Baseline path P_10 -->
+    <line x1="66" y1="199" x2="534" y2="199" stroke="#c2c9d4" stroke-width="1.25"/>
+    <!-- Induced edges of P_10[A U B]: 2-3-4-5 and 8-9 -->
+    <line x1="170" y1="199" x2="326" y2="199" stroke="#111" stroke-width="2.8"/>
+    <line x1="482" y1="199" x2="534" y2="199" stroke="#111" stroke-width="2.8"/>
+
+    <!-- Endpoint markers c=8, e=9 -->
+    <text x="482" y="181" text-anchor="middle" font-size="8.6" font-weight="700" font-style="italic" fill="#111">c</text>
+    <text x="534" y="181" text-anchor="middle" font-size="8.6" font-weight="700" font-style="italic" fill="#111">e</text>
+
+    <!-- Nodes Panel (b) -->
+    <circle cx="66"  cy="199" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="118" cy="199" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="170" cy="199" r="10" fill="#1d2939" stroke="#1d2939" stroke-width="1.2"/>
+    <circle cx="222" cy="199" r="10" fill="#1d2939" stroke="#1d2939" stroke-width="1.2"/>
+    <circle cx="274" cy="199" r="10" fill="#667085" stroke="#344054" stroke-width="1.2"/>
+    <circle cx="326" cy="199" r="10" fill="#667085" stroke="#344054" stroke-width="1.2"/>
+    <circle cx="378" cy="199" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="430" cy="199" r="9"  fill="#fff" stroke="#9aa3b2" stroke-width="1.05"/>
+    <circle cx="482" cy="199" r="10" fill="#fff" stroke="#111" stroke-width="2.0"/>
+    <circle cx="534" cy="199" r="10" fill="#fff" stroke="#111" stroke-width="2.0"/>
+
+    <!-- Node numbers Panel (b) -->
+    <text x="66"  y="202.2" text-anchor="middle" font-size="8.8" fill="#555">0</text>
+    <text x="118" y="202.2" text-anchor="middle" font-size="8.8" fill="#555">1</text>
+    <text x="170" y="202.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff">2</text>
+    <text x="222" y="202.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff">3</text>
+    <text x="274" y="202.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff">4</text>
+    <text x="326" y="202.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff">5</text>
+    <text x="378" y="202.2" text-anchor="middle" font-size="8.8" fill="#555">6</text>
+    <text x="430" y="202.2" text-anchor="middle" font-size="8.8" fill="#555">7</text>
+    <text x="482" y="202.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111">8</text>
+    <text x="534" y="202.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111">9</text>
+
+    <!-- Membership labels below Panel (b) -->
+    <text x="170" y="223" text-anchor="middle" font-size="7.2" fill="#222"><tspan font-style="italic">A</tspan>∩<tspan font-style="italic">B</tspan></text>
+    <text x="222" y="223" text-anchor="middle" font-size="7.2" fill="#222"><tspan font-style="italic">A</tspan>∩<tspan font-style="italic">B</tspan></text>
+    <text x="274" y="223" text-anchor="middle" font-size="7.5" font-style="italic" fill="#222">A</text>
+    <text x="326" y="223" text-anchor="middle" font-size="7.5" font-style="italic" fill="#222">B</text>
+    <text x="482" y="223" text-anchor="middle" font-size="7.5" font-style="italic" fill="#222">B</text>
+    <text x="534" y="223" text-anchor="middle" font-size="7.5" font-style="italic" fill="#222">A</text>
+
+    <!-- Lower bracket T = {2..5}: x=158..338 -->
+    <path d="M 158 228 L 158 234 L 338 234 L 338 228" fill="none" stroke="#111" stroke-width="0.9"/>
+    <text x="248" y="245" text-anchor="middle" font-size="7.4" fill="#111"><tspan font-style="italic">T</tspan> = unique component meeting <tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+    <text x="546" y="245" text-anchor="end" font-size="7.3" fill="#444">3 ∉ <tspan font-style="italic">G</tspan>, yet 3 ∈ <tspan font-style="italic">N</tspan><tspan dy="1.8" font-size="5.5">P</tspan><tspan dy="-1.8">[</tspan><tspan font-style="italic">G</tspan>];  <tspan font-style="italic">A</tspan> \ <tspan font-style="italic">T</tspan> = {9},  <tspan font-style="italic">B</tspan> \ <tspan font-style="italic">T</tspan> = {8}</text>
+
+    <!-- Legend strip -->
+    <line x1="20" y1="257" x2="580" y2="257" stroke="#dde2ea" stroke-width="0.7"/>
+
+    <circle cx="38" cy="270" r="4.8" fill="#1d2939"/>
+    <text x="47" y="272.8" font-size="7.7" fill="#333"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan> = <tspan font-style="italic">X</tspan> ∩ <tspan font-style="italic">Y</tspan></text>
+
+    <circle cx="145" cy="270" r="4.8" fill="#667085" stroke="#344054" stroke-width="0.9"/>
+    <text x="154" y="272.8" font-size="7.7" fill="#333"><tspan font-style="italic">T</tspan> \ (<tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan>)</text>
+
+    <circle cx="238" cy="270" r="4.8" fill="#fff" stroke="#111" stroke-width="1.6"/>
+    <text x="247" y="272.8" font-size="7.7" fill="#333">endpoints <tspan font-style="italic">e</tspan>, <tspan font-style="italic">c</tspan></text>
+
+    <circle cx="332" cy="270" r="4.5" fill="#fff" stroke="#9aa3b2" stroke-width="1.0"/>
+    <text x="341" y="272.8" font-size="7.7" fill="#333"><tspan font-style="italic">P</tspan> \ (<tspan font-style="italic">A</tspan> ∪ <tspan font-style="italic">B</tspan>)</text>
+
+    <line x1="422" y1="270" x2="444" y2="270" stroke="#111" stroke-width="2.6"/>
+    <text x="450" y="272.8" font-size="7.7" fill="#333">edges of <tspan font-style="italic">P</tspan><tspan dy="1.8" font-size="5.6">10</tspan><tspan dy="-1.8">[</tspan><tspan font-style="italic">A</tspan> ∪ <tspan font-style="italic">B</tspan>]</text>
+  </svg>
+  <div class="figure-caption"><strong>Figure 2.</strong> Illustration of fixed-key recovery on the linear path $P_{10}$ (Lemma 5.7). In both panels, $e, c \notin N_P[T]$ isolates $T$ as the unique connected component of $P_{10}[A \cup B]$ meeting $A \cap B = X \cap Y$, uniquely determining $\{e\} = A \setminus T$ and <span class="nw">$\{c\} = B \setminus T$.</span> Panel (a) also illustrates a dual-witness interior Type I key counted twice among the $456$ relaxed records (see Section 7.1). Panel (b) shows that $3 \in N_P[G] \setminus G$ prevents $c$ from taking the label $3$, and that adjacent endpoints $(e, c) = (9, 8)$ still form a separate component disjoint from $T$.</div>
+</div>
+
+<p class="remark"><span class="remark-head"><em>Remark.</em></span> Lemma 5.7 does not claim that $(A, B)$ uniquely recovers the witness $(d, F, G)$; a single key $(A, B)$ and bad endpoint pair $(e, c)$ can admit multiple failing witnesses (see the explanation of $456 - 408 = 48$ in Section 7.1).</p>
+
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof of Theorem 5.2.</span> Assume without loss of generality that $|Z| = |W| = 8$, $|A| = |B| = |C| = |E| = 4$, and $|D| = 3$. By Lemma 5.3, there exist two distinct legal ordered endpoint pairs $(e_1, c_1) \neq (e_2, c_2)$ in $\mathcal{H}$, with respective witnesses $d_1, d_2 \in D$ satisfying $(e_j, c_j) \in H(d_j)$ for $j = 1, 2$.</p>
+  <p class="indent">Suppose for contradiction that neither candidate $(e_1, d_1, c_1)$ nor $(e_2, d_2, c_2)$ extends to the $7$-cycle. For each $j \in \{1, 2\}$, define
+  $$F_j = Z \setminus (N_P[e_j] \cup \{d_j\}), \qquad G_j = W \setminus (N_P[c_j] \cup \{d_j\}), \qquad X_j = A \setminus \{e_j\}, \qquad Y_j = B \setminus \{c_j\}.$$
+  By Lemma 5.4 and Lemma 5.5(3)–(4), we have $|X_j| = |Y_j| = 3$ (so $e_j \in A$ and $c_j \in B$), $|F_j| = |G_j| = 4$, and $(X_j, Y_j, F_j, G_j)$ is a full-blocking pattern from Lemma 5.6. By definition, $e_j \neq c_j$ and $F_j \cap N_P[e_j] = G_j \cap N_P[c_j] = \emptyset$. Both tuples share the same fixed key $(A, B)$, so Lemma 5.7 forces $(e_1, c_1) = (e_2, c_2)$, a contradiction.</p>
+  <p class="indent">Therefore at least one candidate $(e_j, d_j, c_j)$ extends: there exists a legal short pair $(x, y) \in X_j \times Y_j$ with $|x - y| \ge 2$ such that both $F_j \setminus (N_P[x] \cup \{y\})$ and $G_j \setminus (N_P[y] \cup \{x\})$ are nonempty. Choosing arbitrary labels $z, w$ from these two sets and setting $(a, b) = (x, y)$ completes a valid $L(2,1)$-labeling of the $7$-cycle.<span class="qed">$\square$</span></p>
+</div>
+
+<h2>6. Completion of the Proof of Theorem 1.1</h2>
+
+<div class="proof clearfix">
+  <p><span class="proof-head">Proof of Theorem 1.1.</span> Assume for contradiction that a counterexample exists, and let $G$ be a minimal counterexample. By Proposition 4.2, $G$ contains a $7$-face bounded by a simple $7$-cycle $C = z\text{--}a\text{--}b\text{--}w\text{--}c\text{--}d\text{--}e\text{--}z$ whose vertices $z, w$ have degree $2$ and whose other five vertices have degree $3$. Delete $S = V(C)$ to obtain $H = G - S$. By minimality of $G$, the graph $H$ admits an $L(2,1)$-labeling $\varphi: V(H) \to P = \{0, 1, \dots, 9\}$. By Lemma 5.1(5), the exact external available lists on $C$ have sizes at least $(8, 4, 4, 8, 4, 3, 4)$. By Theorem 5.2, there exists a labeling of $C$ drawn from these lists that satisfies all $L(2,1)$-constraints of the $7$-cycle. By Lemma 5.1(4) and Lemma 2.1(2), combining this labeling with $\varphi$ yields an $L(2,1)$-labeling of $G$ into $\{0, 1, \dots, 9\}$, contradicting the choice of $G$. Hence no counterexample exists.<span class="qed">$\square$</span></p>
+</div>
+
+<h2>7. Independent Verification, Scope, and Declarations</h2>
+
+<h3>7.1. Finite computational cross-checks</h3>
+<p>The proof in Sections 2–6 is completely analytical and does not rely on computer search. As an independent cross-check of the finite local lemmas in Section 5, the accompanying supplementary verification scripts perform exact Python enumeration over $P = \{0, \dots, 9\}$; their verified outputs are summarized in Table 4.</p>
+
+<div class="table-wrap">
+  <div class="table-caption"><strong>Table 4.</strong> Summary of independent finite enumeration cross-checks (supplementary Python scripts).</div>
+  <table class="booktabs">
+    <colgroup>
+      <col style="width: 32%;">
+      <col style="width: 44%;">
+      <col style="width: 24%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="left">Verification script</th>
+        <th class="left">Check performed on $P = \{0, \dots, 9\}$</th>
+        <th class="right nowrap">Verified output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="left mid"><code class="mono">girth7_face_certificate_exact.py</code></td>
+        <td class="left">All $(4, 4, 3)$ long-path tables $(E, C, D)$; min $|\mathcal{H}|$</td>
+        <td class="right mid nowrap">$5{,}292{,}000$; min $2$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="left mid"></td>
+        <td class="left">Short-list pairs $|X|, |Y| \in \{3, 4\}$; no-legal; single-side; full-blocking counts $\{p : \text{count}\}$</td>
+        <td class="right mid nowrap">$108{,}900$; $0$; $0, 0$;<br>$\{2{:}14,\ 3{:}24\}$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="left mid"></td>
+        <td class="left">Relaxed bad-endpoint records ($e \notin X, c \notin Y, e \neq c, F \cap N_P[e] = G \cap N_P[c] = \emptyset$); distinct keys $(A, B)$; max pairs/key</td>
+        <td class="right mid nowrap">$456$; $408$; max $1$</td>
+      </tr>
+      <tr class="row-sep">
+        <td class="left mid"><code class="mono">girth7_fixed_ab_check.py</code></td>
+        <td class="left">Reverse check over all $4$-list pairs $(A, B)$; bad keys; max bad $(e, c)$ pairs per key</td>
+        <td class="right mid nowrap">$44{,}100$; $408$; max $1$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Accounting for $456 - 408 = 48$.</strong> Every one of the $48$ extra records arises from interior Type I patterns ($i \in \{1, \dots, 6\}$). For fixed $X = Y = \{i, i + 1, i + 2\}$, both $F^{(1)} = \{i - 1, i, i + 1, i + 2\}$ and $F^{(2)} = \{i, i + 1, i + 2, i + 3\}$ block $(X, Y)$. Whenever distinct $e, c \in P$ both avoid $N_P[F^{(1)} \cup F^{(2)}] = P \cap \{i - 2, \dots, i + 4\}$, the exact same ordered pair $(e, c)$ and key $(A, B)$ are recorded twice (once under $(F^{(1)}, F^{(1)})$ and once under $(F^{(2)}, F^{(2)})$). For $i = 1, \dots, 6$, the counts of available labels outside $N_P[F^{(1)} \cup F^{(2)}]$ are $4, 3, 3, 3, 3, 4$, giving precisely
+$$4 \cdot 3 + 3 \cdot 2 + 3 \cdot 2 + 3 \cdot 2 + 3 \cdot 2 + 4 \cdot 3 = 12 + 6 + 6 + 6 + 6 + 12 = 48$$
+dual-witness records, each still mapping to a single bad pair $(e, c)$ per key $(A, B)$.</p>
+
+<h3>7.2. Scope limitations and formalization status</h3>
+<ul>
+  <li><strong>Why girth $g \le 6$ is not covered.</strong> Under the discharging scheme of Section 4, a $6$-face begins with charge $6 - 6 = 0$, so even a single degree-$2$ vertex on its boundary produces negative final charge $-1$. Moreover, short cycles of length at most $6$ break the separation guarantees of Lemma 5.1 (chordlessness, distinctness, and nonadjacency of external neighbors) and hence the external list lower bounds $(8, 4, 4, 8, 4, 3, 4)$. Thus the present proof neither addresses girth-$6$ subcubic planar graphs nor settles the Griggs–Yeh conjecture for all subcubic planar graphs.</li>
+  <li><strong>Formalization status.</strong> This manuscript does not yet include a machine-checked proof in Lean 4, which is left for future work. Nevertheless, the proof separates cleanly into two modular components suited for formalization: the dart-based facial-walk discharging argument in Section 4, and the finite list-extension lemmas over $P = \{0, \dots, 9\}$ in Section 5.</li>
+</ul>
+
+<h3>7.3. Declaration of AI-assisted tools</h3>
+<p class="declaration-box">Large language model (AI) tools were used to assist with proof exploration, manuscript drafting, and writing the supplementary finite-enumeration verification scripts. All mathematical results in Sections 2–6 are presented as a complete, self-contained analytical proof that stands independently of any AI output or computer search; in addition, the finite local list lemmas in Section 5 were independently verified by deterministic exact enumeration over $\{0, \dots, 9\}$. The author takes full responsibility for the mathematical correctness, presentation, and integrity of this manuscript.</p>
+
+<h2 style="margin-top: 4.5mm; margin-bottom: 1.8mm;">References</h2>
+<div class="ref-list">
+  <div class="ref-item"><div class="ref-num">[1]</div><div class="ref-body">J. R. Griggs and R. K. Yeh, <span class="ref-title">Labelling graphs with a condition at distance 2</span>, SIAM Journal on Discrete Mathematics <span class="ref-vol">5</span>(4) (1992), 586–595.</div></div>
+  <div class="ref-item"><div class="ref-num">[2]</div><div class="ref-body">G. J. Chang and D. Kuo, <span class="ref-title">The $L(2,1)$-labeling problem on graphs</span>, SIAM Journal on Discrete Mathematics <span class="ref-vol">9</span>(2) (1996), 309–316.</div></div>
+  <div class="ref-item"><div class="ref-num">[3]</div><div class="ref-body">D. Král' and R. Škrekovski, <span class="ref-title">A theorem about the channel assignment problem</span>, SIAM Journal on Discrete Mathematics <span class="ref-vol">16</span>(3) (2003), 426–437.</div></div>
+  <div class="ref-item"><div class="ref-num">[4]</div><div class="ref-body">W.-F. Wang and K.-W. Lih, <span class="ref-title">Labeling planar graphs with conditions on girth and distance two</span>, SIAM Journal on Discrete Mathematics <span class="ref-vol">17</span>(2) (2003), 264–275.</div></div>
+  <div class="ref-item"><div class="ref-num">[5]</div><div class="ref-body">P. Bella, D. Král', B. Mohar, and K. Quittnerová, <span class="ref-title">Labeling planar graphs with a condition at distance two</span>, in: Proceedings of EuroComb '05, DMTCS Proceedings AE (2005), 41–44; journal version: European Journal of Combinatorics <span class="ref-vol">28</span>(8) (2007), 2201–2239.</div></div>
+  <div class="ref-item"><div class="ref-num">[6]</div><div class="ref-body">J. van den Heuvel and S. McGuinness, <span class="ref-title">Coloring the square of a planar graph</span>, Journal of Graph Theory <span class="ref-vol">42</span>(2) (2003), 110–124.</div></div>
+  <div class="ref-item"><div class="ref-num">[7]</div><div class="ref-body">M. Molloy and M. R. Salavatipour, <span class="ref-title">A bound on the chromatic number of the square of a planar graph</span>, Journal of Combinatorial Theory, Series B <span class="ref-vol">94</span>(2) (2005), 189–213.</div></div>
+  <div class="ref-item"><div class="ref-num">[8]</div><div class="ref-body">D. Gonçalves, <span class="ref-title">On the $L(p,1)$-labelling of graphs</span>, Discrete Mathematics <span class="ref-vol">308</span>(8) (2008), 1405–1414.</div></div>
+  <div class="ref-item"><div class="ref-num">[9]</div><div class="ref-body">J.-H. Kang, <span class="ref-title">$L(2,1)$-labeling of Hamiltonian graphs with maximum degree 3</span>, SIAM Journal on Discrete Mathematics <span class="ref-vol">22</span>(1) (2008), 213–230.</div></div>
+  <div class="ref-item"><div class="ref-num">[10]</div><div class="ref-body">D. W. Cranston and S.-J. Kim, <span class="ref-title">List-coloring the square of a subcubic graph</span>, Journal of Graph Theory <span class="ref-vol">57</span>(1) (2008), 65–87.</div></div>
+  <div class="ref-item"><div class="ref-num">[11]</div><div class="ref-body">T. Calamoneri, <span class="ref-title">The $L(h,k)$-labelling problem: An updated survey and annotated bibliography</span>, The Computer Journal <span class="ref-vol">54</span>(8) (2011), 1344–1371.</div></div>
+  <div class="ref-item"><div class="ref-num">[12]</div><div class="ref-body">F. Havet, B. Reed, and J.-S. Sereni, <span class="ref-title">$L(2,1)$-labelling of graphs</span>, in: Proceedings of the 19th Annual ACM–SIAM Symposium on Discrete Algorithms (SODA 2008), 621–630; journal version: <span class="ref-title">Griggs and Yeh's conjecture and $L(p,1)$-labelings</span>, SIAM Journal on Discrete Mathematics <span class="ref-vol">26</span>(1) (2012), 145–168.</div></div>
+  <div class="ref-item"><div class="ref-num">[13]</div><div class="ref-body">C. Charpentier, M. Montassier, and A. Raspaud, <span class="ref-title">$L(p,q)$-labeling of sparse graphs</span>, Journal of Combinatorial Optimization <span class="ref-vol">25</span>(4) (2013), 646–660.</div></div>
+  <div class="ref-item"><div class="ref-num">[14]</div><div class="ref-body">S. G. Hartke, S. Jahanbekam, and B. Thomas, <span class="ref-title">The chromatic number of the square of subcubic planar graphs</span>, arXiv:1604.06504 (2016).</div></div>
+  <div class="ref-item"><div class="ref-num">[15]</div><div class="ref-body">C. Thomassen, <span class="ref-title">The square of a planar cubic graph is 7-colorable</span>, Journal of Combinatorial Theory, Series B <span class="ref-vol">128</span> (2018), 192–218.</div></div>
+</div>
+
+</body>
+</html>

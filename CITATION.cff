@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "L(2,1)-Labeling of Subcubic Planar Graphs with Girth at Least 7"
+message: "If you reference this manuscript or its supplementary verification scripts, please cite it using these metadata."
+type: article
+authors:
+  - family-names: "Li"
+    given-names: "Zhipeng"
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/Vivianriven/planar-girth7-L21-labeling"
+keywords:
+  - "L(2,1)-labeling"
+  - "subcubic planar graphs"
+  - "girth"
+  - "discharging method"
+  - "list extension"
+  - "fixed-key uniqueness"
