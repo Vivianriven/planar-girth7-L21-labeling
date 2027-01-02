@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0",
+  "problem_id": "P002",
+  "attempt_id": "attempt_002",
+  "spec_version": "1.2.0",
+  "spec_hash": "a440a4e9344b6a8dc039d63b4dcbdc290a4156ad83725232018da7e8edc5069a",
+  "spec_bundle_hash": "7b245bebcf6e9e14ed3c1ed4c7fb26177dd5158dcaa0d547cf824779821d22a9",
+  "main_theorems": [
+    {
+      "target_prop": "Arena.Spec.Target",
+      "proof_theorem": "Arena.Proof.main_solution"
+    }
+  ],
+  "parent_attempt": "attempt_001",
+  "created_at": "2027-01-01T18:28:06+08:00",
+  "author_agent": "DeepSeek Harness lead research",
+  "lean_version": "leanprover/lean4:v4.37.1",
+  "mathlib_version": "none",
+  "files": {
+    "Proof.lean": "d12a1a079f868550fd2d006d76ff60c6166bf9757c72c1da001636a7d9ef6898",
+    "proof.md": "6e25972445a372ca063b22f9c4fbe6017cd8251817f92124258e7ff4f8cb1904",
+    "claim.md": "9774e24a204ff14da529b30e4c0cba9184beb011baf301f1bdc1ec620fca00b4",
+    "test.py": "5b138605354208934d7066655f4372ae6de2c5700c4799e9a3467f0efcb16e6e",
+    "references.md": "9541c77cf7c5ff62a859191563b3740c678429ac7faf3e9a3dbaeecb02b06439"
+  },
+  "submission_hash": "eb69aea39e5a53d9185d413ed08a799ede376f0b9b70c3f02ea12dedf88ffb97"
+}

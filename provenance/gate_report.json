@@ -1,0 +1,99 @@
+{
+  "protocol_version": "1.0",
+  "problem_id": "P002",
+  "attempt_id": "attempt_002",
+  "mode": "researcher",
+  "evaluated_at": "2027-01-01T18:28:36+08:00",
+  "overall_status": "PASS",
+  "exit_code": 0,
+  "stages": {
+    "submission": {
+      "status": "PASS",
+      "exit_code": 0,
+      "mode": "researcher",
+      "attempt_id": "attempt_002",
+      "problem_id": "P002",
+      "errors": [],
+      "warnings": []
+    },
+    "integrity": {
+      "status": "PASS",
+      "exit_code": 0,
+      "problem_id": "P002",
+      "attempt_id": "attempt_002",
+      "spec_hash": "a440a4e9344b6a8dc039d63b4dcbdc290a4156ad83725232018da7e8edc5069a",
+      "submission_hash": "eb69aea39e5a53d9185d413ed08a799ede376f0b9b70c3f02ea12dedf88ffb97",
+      "errors": []
+    },
+    "lean_compilation": {
+      "status": "PASS",
+      "exit_code": 0,
+      "clean_room_verified": true,
+      "elapsed_seconds": 63.938,
+      "checked_signatures": [
+        "info: Arena/Audit.lean:7:0: Proof.main_solution : Spec.Target"
+      ],
+      "compiler_output": "✔ [3/10] Built Arena.Basic (433ms)\n✔ [5/10] Built Arena.Spec (602ms)\n⚠ [7/10] Built Arena.Proof (49s)\nwarning: Arena/Proof.lean:457:17: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Arena/Proof.lean:459:17: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Arena/Proof.lean:473:25: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Arena/Proof.lean:473:37: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Arena/Proof.lean:476:25: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Arena/Proof.lean:476:37: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Arena/Proof.lean:479:25: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Arena/Proof.lean:479:37: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Arena/Proof.lean:482:25: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Arena/Proof.lean:482:37: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Arena/Proof.lean:692:14: This simp argument is unused:\n  L\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h0]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Arena/Proof.lean:698:14: This simp argument is unused:\n  R\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h9]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Arena/Proof.lean:1384:5: Variable name `hf` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hf\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:1787:5: Variable name `hirrefl` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hirrefl\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:2099:29: Variable name `faceCount` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _faceCount\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:2296:29: Variable name `faceCount` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _faceCount\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:2355:4: Variable name `hsub` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hsub\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:2361:4: Variable name `hsub` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hsub\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:2389:4: Variable name `hsym` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hsym\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:2396:4: Variable name `hsym` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hsym\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:2438:38: Variable name `hsym` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hsym\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:5825:5: Variable name `hadj` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hadj\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Arena/Proof.lean:5858:8: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [hv₁Eq]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nwarning: Arena/Proof.lean:5861:10: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [hv₂Eq]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nwarning: Arena/Proof.lean:5870:8: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [heq]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nℹ [9/10] Built Arena.Audit (514ms)\ninfo: Arena/Audit.lean:7:0: Proof.main_solution : Spec.Target\ninfo: Arena/Audit.lean:8:0: 'Arena.Audit._arena_target_0' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Arena/Audit.lean:9:0: 'Arena.Proof.main_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (10 jobs).",
+      "leanchecker": {
+        "ran": true,
+        "returncode": 0,
+        "elapsed_seconds": 22.861,
+        "output": "",
+        "status": "PASS"
+      },
+      "errors": []
+    },
+    "axiom_audit": {
+      "status": "PASS",
+      "exit_code": 0,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symbols": {
+        "Arena.Audit._arena_target_0": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "disallowed_axioms": [],
+          "uses_sorryAx": false,
+          "uses_nonstandard_reduction": false
+        },
+        "Arena.Proof.main_solution": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "disallowed_axioms": [],
+          "uses_sorryAx": false,
+          "uses_nonstandard_reduction": false
+        }
+      },
+      "auxiliary_regex_hints": [],
+      "errors": []
+    },
+    "candidate_tests": {
+      "status": "PASS",
+      "exit_code": 0,
+      "returncode": 0,
+      "elapsed_seconds": 3.705,
+      "stdout": "Long-path list triples checked: 5292000\nShort-path residual list pairs checked: 108900\n",
+      "stderr": "",
+      "errors": []
+    }
+  },
+  "semantic_boundaries": {
+    "statement_equivalence": "REQUIRES_GEMINI_AUDIT",
+    "mathematical_logic": "REQUIRES_GEMINI_AUDIT",
+    "novelty_search": "REQUIRES_GEMINI_AUDIT",
+    "paper_consistency": "REQUIRES_GEMINI_AUDIT",
+    "note": "Automated hard gate verifies structural integrity, frozen Spec hash binding, clean-room Lean 4 kernel compilation, target type equality against Spec.lean, kernel #print axioms compliance, and isolated test.py execution. Natural-language faithfulness of Spec.lean to problem.md MUST be audited independently by Gemini."
+  },
+  "errors": [],
+  "spec_hash": "a440a4e9344b6a8dc039d63b4dcbdc290a4156ad83725232018da7e8edc5069a",
+  "submission_hash": "eb69aea39e5a53d9185d413ed08a799ede376f0b9b70c3f02ea12dedf88ffb97"
+}
